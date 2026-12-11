@@ -1,0 +1,13 @@
+species_id,image_path,artist,license,license_url,source_url,image_note
+goral,assets/species/goral.jpg,Robert Lawton,CC BY-SA 3.0,https://creativecommons.org/licenses/by-sa/3.0/,https://commons.wikimedia.org/wiki/File:Nemorhaedus_caudatus.jpg,"미국 세인트루이스 동물원 촬영 참고 사진"
+black_bear,assets/species/black_bear.jpg,H. Zell,CC BY-SA 3.0,https://creativecommons.org/licenses/by-sa/3.0/,https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_01.JPG,"프랑스 시냥 아프리카 보호구역 촬영 참고 사진"
+red_fox,assets/species/red_fox.jpg,arudhio,CC BY-SA 2.0,https://creativecommons.org/licenses/by-sa/2.0/,https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_schrencki_05.jpg,"홋카이도 촬영 참고 사진"
+otter,assets/species/otter.jpg,Alexander Leisser,CC BY-SA 4.0,https://creativecommons.org/licenses/by-sa/4.0/,https://commons.wikimedia.org/wiki/File:European_otter_02.jpg,"유럽수달 참고 사진"
+spoonbill,assets/species/spoonbill.jpg,spaceaero2,CC BY 3.0,https://creativecommons.org/licenses/by/3.0/,https://commons.wikimedia.org/wiki/File:Platalea_minor_okinawa.jpg,"일본 오키나와 촬영 참고 사진"
+hooded_crane,assets/species/hooded_crane.jpg,Alastair Rae,CC BY-SA 2.0,https://creativecommons.org/licenses/by-sa/2.0/,"https://commons.wikimedia.org/wiki/File:Grus_monacha_-Kyushu,_Japan_-three-8.jpg","일본 규슈 촬영 참고 사진"
+whooper_swan,assets/species/whooper_swan.jpg,Charles J. Sharp,CC BY-SA 4.0,https://creativecommons.org/licenses/by-sa/4.0/,https://commons.wikimedia.org/wiki/File:Whooper_swans_(Cygnus_cygnus)_pair_Oppdal.jpg,"노르웨이 오프달 촬영 참고 사진"
+gold_frog,assets/species/gold_frog.jpg,National Institute of Ecology,KOGL Type 1,http://www.kogl.or.kr/info/licenseType1.do,https://commons.wikimedia.org/wiki/File:Pelophylax_chosenicus_(cropped).jpg,"국립생태원 제공 한국 금개구리 사진"
+ladys_slipper,assets/species/ladys_slipper.jpg,Ka23 13,CC BY 4.0,https://creativecommons.org/licenses/by/4.0/,https://commons.wikimedia.org/wiki/File:Cypripedium_20250428_125300.jpg,"일본 하코네 습지식물원 촬영 참고 사진"
+pokjumeoni,assets/species/pokjumeoni.jpg,Orchi,CC BY-SA 3.0,https://creativecommons.org/licenses/by-sa/3.0/,https://commons.wikimedia.org/wiki/File:Cypripedium_macranthos_Orchi_2012-05-09_021.jpg,"종 식별 참고 사진"
+prickly_lily,assets/species/prickly_lily.jpg,Diego Delso,CC BY-SA 3.0,https://creativecommons.org/licenses/by-sa/3.0/,"https://commons.wikimedia.org/wiki/File:Euryale_ferox,_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania,_2013-09-08,_DD_02.JPG","독일 뮌헨 식물원 촬영 참고 사진"
+korean_orchid,assets/species/korean_orchid.jpg,Keisotyo,CC BY-SA 3.0,https://creativecommons.org/licenses/by-sa/3.0/,https://commons.wikimedia.org/wiki/File:Cymbidium_kanran_kanran_siratae.jpg,"일본 와카야마현 촬영 참고 사진"

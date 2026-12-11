@@ -1,0 +1,1165 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALPIRI : 한반도 동·식물 생태지도</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#9E3E26',
+            'light-primary': '#1F4B3B',
+            'light-on-primary': '#FCF9F2',
+            'light-primary-container': '#2F6652',
+            'light-on-primary-container': '#D4E7DD',
+            'light-secondary': '#9E3E26',
+            'light-on-secondary': '#FCF9F2',
+            'light-secondary-container': '#F5D5CB',
+            'light-on-secondary-container': '#6E2412',
+            'light-tertiary': '#5C2B34',
+            'light-on-tertiary': '#FCF9F2',
+            'light-error': '#B8292F',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FBE4E2',
+            'light-on-error-container': '#7A161A',
+            'light-background': '#F6F1E7',
+            'light-on-background': '#1D1B18',
+            'light-surface': '#F6F1E7',
+            'light-surface-dim': '#E2DAC7',
+            'light-surface-bright': '#FCF9F2',
+            'light-surface-container-lowest': '#FCF9F2',
+            'light-surface-container-low': '#EFE8DA',
+            'light-surface-container': '#E6DEC9',
+            'light-surface-container-high': '#DDD4BC',
+            'light-surface-container-highest': '#D4C9B4',
+            'light-on-surface': '#1D1B18',
+            'light-surface-variant': '#E2DAC7',
+            'light-on-surface-variant': '#4F4A42',
+            'light-outline': '#8C8273',
+            'light-outline-variant': '#D4C9B4',
+            'light-inverse-surface': '#1D1B18',
+            'light-inverse-on-surface': '#F6F1E7',
+            'light-inverse-primary': '#9ED0AA',
+            'light-shadow': '#000000',
+            'light-scrim': '#000000',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '6px',
+            'lg': '10px',
+            'xl': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Gowun Batang"', 'serif'],
+            'headline': ['"Gowun Batang"', 'serif'],
+            'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+            'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+            'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-md': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact Top Header with 2024 National Biodiversity Summary -->
+    <header class="bg-light-surface-container-lowest border-b-2 border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-error text-light-on-error shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">travel_explore</span>
+          </span>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">SALPIRI · 한반도 동·식물 생태지도</h1>
+            <p class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">2024 국가생물다양성 통계 기반 · 지도 위 번호(01~16)를 눌러 바로 확인하세요</p>
+          </div>
+        </div>
+
+        <!-- 2024 National Biodiversity Stats Strip -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">국내 자생생물</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">61,230종</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">동물계</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">34,245종</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">식물계</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">8,306종</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-sm bg-light-error-container border border-light-outline-variant flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-error-container" data-design-text-token="label-sm">멸종위기</span>
+            <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">282종 (I급 68 · II급 214)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Single-Page Integrated Map Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Unified Filter & Search Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+        <!-- Macro-Region Filter Pills -->
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="toolbar" aria-label="권역 필터">
+          <button type="button" data-macro="all" aria-pressed="true" class="macro-filter-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">전체 (16)</button>
+          <button type="button" data-macro="gangwon" aria-pressed="false" class="macro-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">강원 (3)</button>
+          <button type="button" data-macro="central" aria-pressed="false" class="macro-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">수도권·충청 (3)</button>
+          <button type="button" data-macro="honam" aria-pressed="false" class="macro-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">전라·제주 (5)</button>
+          <button type="button" data-macro="yeongnam" aria-pressed="false" class="macro-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">경상·울릉 (5)</button>
+        </div>
+
+        <!-- Animal/Plant Toggle + Quick Search -->
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs" role="toolbar" aria-label="동·식물 구분">
+            <button type="button" data-kind="all" aria-pressed="true" class="kind-filter-btn px-3 py-1.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm transition-colors duration-state-change">동·식물 전체</button>
+            <button type="button" data-kind="animal" aria-pressed="false" class="kind-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">동물만</button>
+            <button type="button" data-kind="plant" aria-pressed="false" class="kind-filter-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">식물만</button>
+          </div>
+          <div class="relative w-56">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="species-search-input" type="search" placeholder="종 이름 검색 (산양, 한란 등)" class="w-full pl-9 pr-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Results Quick Bar (Only visible when searching) -->
+      <div id="search-results-bar" class="hidden p-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-primary flex flex-wrap items-center gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-primary pr-2">검색 결과:</span>
+        <div id="search-results-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      </div>
+
+      <!-- Core Split Workspace: Map (Left 6 Cols) + Integrated Region & Species Encyclopedia (Right 6 Cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- LEFT 6 COLS: 3D Relief Map + Compact 16-Number Selector -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-sm" aria-label="한반도 거점 지도">
+          <div class="relative w-full aspect-[4/3] rounded-sm bg-light-surface-container-low border-2 border-light-outline overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAoEDoNZc-3mnurh7sxvaIajJET8dsI_lExaarPKCVbfpLxTR8sx7MnZ5cIzJcE-xvCVPPFcGCkr1BZbljW4tQFI8QQthZBeOrI0UxvWxid3c8NpyzcFp_NamUFIr9NJXNNTyK_cHG6bIO7-WqyrIXWS4Eh5D84OmCGPgMoNNpobJgLMvAMgkxLb7jOwmwI4MqJaILEUr4zl8gp2s3o0zjN_lW4qsEND-ElOun2qHkJNrBsTfn" alt="대한민국 전국 생태 거점 3D 입체 지형도" class="w-full h-full object-cover select-none">
+            <!-- 16 Clickable Vermilion-Seal Numbered Pins -->
+            <button type="button" data-region="01" data-macro="gangwon" style="left: 56%; top: 18%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-error text-light-on-error border-2 border-light-surface-container-lowest font-mono text-label-sm shadow-md flex items-center justify-center scale-125 z-10 transition-transform duration-state-change hover:scale-110" aria-label="01 강원 설악산·고산">01</button>
+            <button type="button" data-region="02" data-macro="gangwon" style="left: 46%; top: 15%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="02 강원 철원·DMZ">02</button>
+            <button type="button" data-region="13" data-macro="gangwon" style="left: 60%; top: 28%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="13 강원 오대산·태백">13</button>
+            <button type="button" data-region="03" data-macro="central" style="left: 38%; top: 27%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="03 한강하구·인천">03</button>
+            <button type="button" data-region="14" data-macro="central" style="left: 51%; top: 37%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="14 월악산·남한강">14</button>
+            <button type="button" data-region="04" data-macro="central" style="left: 36%; top: 40%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="04 태안·서해안">04</button>
+            <button type="button" data-region="05" data-macro="honam" style="left: 41%; top: 53%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="05 변산·금강">05</button>
+            <button type="button" data-region="15" data-macro="honam" style="left: 36%; top: 69%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="15 무안·신안">15</button>
+            <button type="button" data-region="06" data-macro="honam" style="left: 50%; top: 60%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="06 지리산·섬진강">06</button>
+            <button type="button" data-region="07" data-macro="honam" style="left: 47%; top: 71%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="07 순천만·남해">07</button>
+            <button type="button" data-region="08" data-macro="yeongnam" style="left: 58%; top: 57%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="08 창녕 우포늪">08</button>
+            <button type="button" data-region="16" data-macro="yeongnam" style="left: 56%; top: 68%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="16 거제·한려해상">16</button>
+            <button type="button" data-region="09" data-macro="yeongnam" style="left: 63%; top: 61%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="09 낙동강 하구">09</button>
+            <button type="button" data-region="10" data-macro="yeongnam" style="left: 63%; top: 38%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="10 소백산·울진">10</button>
+            <button type="button" data-region="11" data-macro="honam" style="left: 38%; top: 93%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="11 제주 한라산">11</button>
+            <button type="button" data-region="12" data-macro="yeongnam" style="left: 81%; top: 27%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-light-surface-container-lowest/95 text-light-error border-2 border-light-error font-mono text-label-sm shadow-sm flex items-center justify-center transition-transform duration-state-change hover:scale-110" aria-label="12 울릉도·독도">12</button>
+          </div>
+
+          <!-- Compact 4-Col Numbered Legend Grid (01~16) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs" role="group" aria-label="지역 번호 버튼">
+            <button type="button" data-region="01" data-macro="gangwon" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-primary text-light-on-primary text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">01</span><span class="font-label text-label-sm truncate">설악산·고산</span></button>
+            <button type="button" data-region="02" data-macro="gangwon" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">02</span><span class="font-label text-label-sm truncate">철원·DMZ</span></button>
+            <button type="button" data-region="13" data-macro="gangwon" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">13</span><span class="font-label text-label-sm truncate">오대산·태백</span></button>
+            <button type="button" data-region="03" data-macro="central" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">03</span><span class="font-label text-label-sm truncate">한강하구</span></button>
+            <button type="button" data-region="14" data-macro="central" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">14</span><span class="font-label text-label-sm truncate">월악산·남한강</span></button>
+            <button type="button" data-region="04" data-macro="central" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">04</span><span class="font-label text-label-sm truncate">태안·서해안</span></button>
+            <button type="button" data-region="05" data-macro="honam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">05</span><span class="font-label text-label-sm truncate">변산·금강</span></button>
+            <button type="button" data-region="15" data-macro="honam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">15</span><span class="font-label text-label-sm truncate">무안·신안</span></button>
+            <button type="button" data-region="06" data-macro="honam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">06</span><span class="font-label text-label-sm truncate">지리산·섬진강</span></button>
+            <button type="button" data-region="07" data-macro="honam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">07</span><span class="font-label text-label-sm truncate">순천만·남해</span></button>
+            <button type="button" data-region="08" data-macro="yeongnam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">08</span><span class="font-label text-label-sm truncate">창녕 우포늪</span></button>
+            <button type="button" data-region="16" data-macro="yeongnam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">16</span><span class="font-label text-label-sm truncate">거제·한려해상</span></button>
+            <button type="button" data-region="09" data-macro="yeongnam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">09</span><span class="font-label text-label-sm truncate">낙동강 하구</span></button>
+            <button type="button" data-region="10" data-macro="yeongnam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">10</span><span class="font-label text-label-sm truncate">소백산·울진</span></button>
+            <button type="button" data-region="11" data-macro="honam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">11</span><span class="font-label text-label-sm truncate">제주 한라산</span></button>
+            <button type="button" data-region="12" data-macro="yeongnam" class="legend-btn flex items-center gap-gutter-xs p-2 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container text-left transition-colors duration-state-change"><span class="font-mono text-label-sm font-bold">12</span><span class="font-label text-label-sm truncate">울릉도·독도</span></button>
+          </div>
+        </section>
+
+        <!-- RIGHT 6 COLS: Integrated Region Info + Sub-zones + Species Switcher + Full Species Detail -->
+        <aside class="lg:col-span-6 flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-primary shadow-sm" aria-label="선택 지역 동·식물 상세 정보">
+          <!-- Region Header & 2024 Official Provincial Biodiversity Stat -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span id="region-code-badge" class="px-2.5 py-0.5 rounded-sm bg-light-error text-light-on-error font-mono text-label-sm">지역 01</span>
+                <span id="region-province" class="font-label text-label-sm text-light-secondary">강원특별자치도 · 백두대간 북부</span>
+              </div>
+              <span id="region-prov-stat" class="font-mono text-mono-md text-light-primary tabular-nums">강원 출현 52종 (식물 26·어류 12)</span>
+            </div>
+            <h2 id="region-title" class="font-headline text-headline-md text-light-on-surface">설악산·고산 생태 거점</h2>
+            <p id="region-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              험준한 화강암 절벽과 아고산대 숲이 어우러져 산양 등 고산 멸종위기 동·식물의 핵심 서식지입니다.
+            </p>
+            <div id="region-native-stats" class="mt-1 px-2.5 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs font-mono text-[11px] text-light-on-surface-variant">
+              <span>61,230종 자생생물 기반 권역 분포</span>
+              <span class="text-light-primary font-bold">동물계·식물계·고유종 통합</span>
+            </div>
+          </div>
+
+          <!-- Sub-zone Selector (Compact) -->
+          <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary">세부 탐사 구역</span>
+              <span id="subzone-meta" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <div id="subzone-buttons" class="flex flex-wrap gap-gutter-xs"></div>
+          </div>
+
+          <!-- All Animals & Plants in This Region/Subzone -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">이 지역 서식 동·식물 전체 (카드를 누르면 상세 정보가 바뀝니다)</span>
+              <span id="region-species-count" class="font-mono text-mono-md text-light-primary tabular-nums"></span>
+            </div>
+            <div id="region-species-tabs" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-xs"></div>
+          </div>
+
+          <!-- Instant Selected Species Detail Card (Right Inside the Same Panel) -->
+          <div id="species-detail-card" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row gap-gutter-md items-start">
+              <img id="detail-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBRrsXdX4Hz0zWAYuZPwaYfwo2QGszVAVHtH_3wjKxPowMdpmLdgLVbHhDxG17tsCC7HZhmWaHL_HAQw8ywCzSId6s_AN92LDA6NcKx2I6jJXA1Cg4IAhT6dP20AHMd_dwClxGyNSGoZrmviQ-pPZCjEA4si57yFq-d5aHyuoBwYMMBTR39fGj__d1WGdV3a1PL8ER71L1GcS6hH5a18kBrLX_-E0If0f8MJePo7oepo8wmAiF8e0caJONtyqLSSDyVNRuC" alt="산양" class="w-full sm:w-44 h-36 object-cover rounded-sm border border-light-outline-variant shrink-0">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span id="detail-kind-badge" class="px-2.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">동물 · 포유류</span>
+                  <span id="detail-badge" class="px-2.5 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">멸종위기 I급</span>
+                  <span id="detail-iucn" class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-mono text-label-sm">IUCN VU</span>
+                </div>
+                <h3 id="detail-title" class="font-headline text-headline-md text-light-on-surface">산양</h3>
+                <p id="detail-sci" class="font-mono text-mono-md text-light-on-surface-variant italic">Naemorhedus caudatus · Long-tailed Goral</p>
+                <p id="detail-short" class="font-body text-body-md text-light-on-surface text-balance"></p>
+              </div>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <dl class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">크기 · 형태</dt>
+                <dd id="detail-size" class="font-mono text-mono-md text-light-on-surface"></dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">국내 추정 현황</dt>
+                <dd id="detail-pop" class="font-mono text-mono-md text-light-primary tabular-nums"></dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">주 먹이원 / 생육</dt>
+                <dd id="detail-diet" class="font-body text-body-md text-light-on-surface"></dd>
+              </div>
+              <div class="flex flex-col">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">번식 · 개화기</dt>
+                <dd id="detail-breeding" class="font-body text-body-md text-light-on-surface"></dd>
+              </div>
+            </dl>
+
+            <!-- Ecology & Threat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">생태 특성</span>
+                <p id="detail-ecology" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+              </div>
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">위협 요인 &amp; 복원</span>
+                <p id="detail-threat" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+              <span id="detail-regions" class="font-mono text-mono-md text-light-primary">서식 거점: 01, 02, 10, 12, 13, 14</span>
+              <span id="detail-source" class="font-mono text-mono-md text-light-on-surface-variant">출처: 국립생태원</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-md">
+      <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant">SALPIRI : 한반도 동·식물 생태사전 · 출처: 국립생물자원관 「2024 국가생물다양성 통계자료집」(61,230종), 국립생태원, 환경부</span>
+        <span class="font-mono text-mono-md text-light-primary">전국 16개 생태 거점 · 2026.12</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="004306c0b58b2808===../../images/species_long_tailed_goral.jpg|||0af0b7f8052e7d6b===../../images/species_asiatic_black_bear.jpg|||a37ddcda4d6dd295===../../images/species_red_fox.jpg|||3500e0c6e1d2376a===../../images/species_eurasian_otter.jpg|||3b62bc685bfe8c04===../../images/species_black_faced_spoonbill.jpg|||1699f4b4c9f18d93===../../images/species_hooded_crane.jpg|||9fab05c9198fc59a===../../images/species_whooper_swan.jpg|||49b2b11398780778===../../images/species_gold_spotted_pond_frog.jpg|||58dd4f90a4b0f4e5===../../images/species_ladys_slipper.jpg|||ec5af3e17ce700fa===../../images/species_pokjumeoni_orchid.jpg|||c828fe72edcfe3e2===../../images/species_prickly_water_lily.jpg|||85816cbc6d6f495b===../../images/species_korean_orchid.jpg|||769e132cf15377e9===../../images/species_leopard_cat.jpg|||85810b96f88d9a2f===../../images/species_flying_squirrel.jpg|||d09666bab7912ade===../../images/species_korean_bullhead.jpg|||5d84c600cdc4ba91===../../images/species_apollo_butterfly.jpg|||ae92c0ac5c52d747===../../images/species_musk_deer.jpg|||d64c54a72f930472===../../images/species_lenok_trout.jpg|||b354736cee287826===../../images/species_hangyeryeong_herb.jpg|||11d0906ee0429abe===../../images/species_red_crowned_crane.jpg|||7d7367dc530b15fb===../../images/species_water_shield.jpg|||fdac1b00ee14247e===../../images/species_suwon_tree_frog.jpg|||3b8ccdef8bb9ac01===../../images/species_red_clawed_crab.jpg|||8487bec6803c9abd===../../images/species_korean_water_crowfoot.jpg|||3b75bba08d476e6a===../../images/species_oriental_stork.jpg|||482bfc6e73eae20d===../../images/species_mongolian_racerunner.jpg|||6ec612e97dac3772===../../images/species_miho_spined_loach.jpg|||5b1b105f8c936709===../../images/species_chinese_egret.jpg|||8437756809851cae===../../images/species_three_horned_monkshood.jpg|||df6a0e30b39c3504===../../images/species_korean_pitta.jpg|||36e858b12718519a===../../images/species_leafless_orchid.jpg|||aa62a3a041aec1e9===../../images/species_korean_red_pine.jpg|||fb68e05af3049b15===../../images/species_korean_edelweiss.jpg|||6283aa0e92d5fd60===../../images/species_water_deer.jpg|||64d208f97244b530===../../images/species_black_spotted_frog.jpg|||10eaffc1667061c4===../../images/species_korean_magpie.jpg|||7c84c3e7b5b22aed===../../images/species_mongolian_oak.jpg|||98b668db11dab74e===../../images/species_korean_fir.jpg|||aec712d159ce76b8===../../images/species_common_reed.jpg|||2eb63674d0159f32===../../images/species_camellia.jpg|||e9f7c790bdd063b1===../../images/species_ulleung_thyme.jpg|||299df8a54888ea81===../../images/species_black_tailed_gull.jpg">
+    (function () {
+      const regions = {
+        '01': {
+          province: '강원특별자치도 · 백두대간 북부',
+          provStat: '강원 출현 52종 (식물 26·어류 12·곤충 6)',
+          nativeBreakdown: '자생생물 61,230종 중 강원권 기록 7,420+종 · 동물 4,180 · 식물 1,640 · 균류·조류 1,600',
+          title: '설악산·고산 생태 거점',
+          summary: '소나무(금강송)·설악솜다리 등 대표 자생 동·식물과 산양·사향노루·열목어·한계령풀 등 멸종위기종 13종이 함께 서식합니다.',
+          subzones: [
+            { code: '01-A', name: '인제·한계령', meta: '해발 920m', speciesIds: ['goral', 'musk_deer', 'flying_squirrel', 'korean_red_pine', 'korean_edelweiss', 'hangyeryeong_herb', 'pokjumeoni'] },
+            { code: '01-B', name: '양양·오색계곡', meta: '해발 640m', speciesIds: ['otter', 'lenok_trout', 'korean_bullhead', 'ladys_slipper'] },
+            { code: '01-C', name: '고성·향로봉', meta: '해발 1,180m', speciesIds: ['leopard_cat', 'apollo_butterfly', 'musk_deer'] }
+          ]
+        },
+        '02': {
+          province: '강원특별자치도 · DMZ',
+          provStat: '강원 출현 52종 (식물 26·어류 12·조류 3)',
+          nativeBreakdown: '자생생물 61,230종 중 DMZ 접경 기록 6,190+종 · 동물 3,840 · 식물 1,310 · 균류·기타 1,040',
+          title: '철원·DMZ 평야 거점',
+          summary: '고라니·참개구리·까치 등 토종 자생종과 두루미·흑두루미·열목어·순채 등 멸종위기종 14종이 DMZ 평야·계곡에 공존합니다.',
+          subzones: [
+            { code: '02-A', name: '철원·토교저수지', meta: '평야·저수지', speciesIds: ['red_crowned_crane', 'hooded_crane', 'whooper_swan', 'water_deer', 'korean_magpie', 'leopard_cat'] },
+            { code: '02-B', name: '화천·파로호 상류', meta: '하천·습지', speciesIds: ['otter', 'lenok_trout', 'korean_bullhead', 'water_shield'] },
+            { code: '02-C', name: '양구·두타연 계곡', meta: 'DMZ 계곡', speciesIds: ['goral', 'black_spotted_frog', 'gold_frog', 'apollo_butterfly'] }
+          ]
+        },
+        '13': {
+          province: '강원특별자치도 · 중동부',
+          provStat: '강원 출현 52종 (식물 26·어류 12·곤충 6)',
+          nativeBreakdown: '자생생물 61,230종 중 백두대간 중부 6,850+종 · 동물 3,920 · 식물 1,520 · 균류·기타 1,410',
+          title: '오대산·태백산맥 거점',
+          summary: '고산 계곡과 원시림이 이어져 산양·사향노루·하늘다람쥐·열목어·한계령풀·복주머니란이 함께 서식합니다.',
+          subzones: [
+            { code: '13-A', name: '평창·오대산 월정', meta: '해발 850m', speciesIds: ['goral', 'musk_deer', 'flying_squirrel', 'korean_red_pine', 'korean_edelweiss', 'pokjumeoni', 'hangyeryeong_herb'] },
+            { code: '13-B', name: '태백·검룡소', meta: '해발 980m', speciesIds: ['otter', 'lenok_trout', 'korean_bullhead', 'apollo_butterfly'] }
+          ]
+        },
+        '03': {
+          province: '수도권 · 한강하구',
+          provStat: '경기 41종 · 인천 21종 (조류 14·식물 7)',
+          nativeBreakdown: '자생생물 61,230종 중 한강하구·서해안 기록 5,480+종 · 동물 3,310 · 식물 1,190 · 기타 980',
+          title: '한강하구·인천 갯벌 거점',
+          summary: '고라니·참개구리·까치 등 한강하구 토종 자생종과 저어새·두루미·수원청개구리·붉은발말똥게·매화마름 등 13종이 서식합니다.',
+          subzones: [
+            { code: '03-A', name: '강화·남단 갯벌', meta: '조간대·논습지', speciesIds: ['spoonbill', 'whooper_swan', 'red_clawed_crab', 'korean_water_crowfoot', 'korean_magpie'] },
+            { code: '03-B', name: '파주·장항습지', meta: '기수역 습지', speciesIds: ['red_crowned_crane', 'otter', 'water_deer', 'leopard_cat', 'suwon_tree_frog', 'black_spotted_frog', 'gold_frog', 'ladys_slipper'] }
+          ]
+        },
+        '14': {
+          province: '충청북도 · 남한강',
+          provStat: '충북 출현 34종 (어류 8·식물 8·곤충 7)',
+          nativeBreakdown: '자생생물 61,230종 중 충북 내륙 기록 4,910+종 · 동물 2,890 · 식물 1,180 · 균류·기타 840',
+          title: '월악산·남한강 거점',
+          summary: '소나무·신갈나무·참개구리 등 토종 자생종과 산양·수달·하늘다람쥐·꼬치동자개·붉은점모시나비·복주머니란이 함께 서식합니다.',
+          subzones: [
+            { code: '14-A', name: '제천·월악산', meta: '해발 780m', speciesIds: ['goral', 'flying_squirrel', 'leopard_cat', 'korean_red_pine', 'mongolian_oak', 'pokjumeoni'] },
+            { code: '14-B', name: '단양·남한강 상류', meta: '하천·석회암', speciesIds: ['otter', 'korean_bullhead', 'apollo_butterfly', 'black_spotted_frog'] }
+          ]
+        },
+        '04': {
+          province: '충청남도 · 서해안',
+          provStat: '충남 출현 21종 (조류 7·어류 5)',
+          nativeBreakdown: '자생생물 61,230종 중 충남 연안 기록 4,620+종 · 동물 2,740 · 식물 1,090 · 기타 790',
+          title: '태안·서해안 사구 거점',
+          summary: '고라니·참개구리·까치·갈대 등 자생종과 금개구리·표범장지뱀·황새·수원청개구리·미호종개 등 13종이 서식합니다.',
+          subzones: [
+            { code: '04-A', name: '태안·두웅습지', meta: '사구 배후습지', speciesIds: ['gold_frog', 'mongolian_racerunner', 'leopard_cat', 'suwon_tree_frog', 'black_spotted_frog', 'water_deer'] },
+            { code: '04-B', name: '서산·천수만', meta: '간척지·호수', speciesIds: ['oriental_stork', 'whooper_swan', 'otter', 'miho_spined_loach', 'korean_bullhead', 'korean_magpie', 'common_reed'] }
+          ]
+        },
+        '05': {
+          province: '전북특별자치도 · 서해연안',
+          provStat: '전북 출현 26종 (식물 8·어류 7·조류 6)',
+          nativeBreakdown: '자생생물 61,230종 중 전북 권역 기록 5,180+종 · 동물 3,050 · 식물 1,240 · 균류·기타 890',
+          title: '변산·금강 하구 거점',
+          summary: '갈대·고라니·참개구리 등 하구 자생종과 큰고니·저어새·황새·노랑부리백로·미호종개·대흥란 등 13종이 공존합니다.',
+          subzones: [
+            { code: '05-A', name: '군산·금강하구둑', meta: '하구 기수역', speciesIds: ['whooper_swan', 'oriental_stork', 'leopard_cat', 'miho_spined_loach', 'korean_bullhead', 'water_deer', 'common_reed'] },
+            { code: '05-B', name: '부안·줄포만 갯벌', meta: '연안 갯벌·산림', speciesIds: ['spoonbill', 'chinese_egret', 'red_clawed_crab', 'flying_squirrel', 'black_spotted_frog', 'leafless_orchid'] }
+          ]
+        },
+        '15': {
+          province: '전라남도 · 서남해',
+          provStat: '전남 출현 44종 (조류 14·식물 12)',
+          nativeBreakdown: '자생생물 61,230종 중 서남해 다도해 6,410+종 · 동물 3,820 · 식물 1,410 · 해조·기타 1,180',
+          title: '무안·신안 다도해 거점',
+          summary: '갈대·동백나무·괭이갈매기 등 연안 자생종과 저어새·노랑부리백로·흑두루미·수달·붉은발말똥게가 공존합니다.',
+          subzones: [
+            { code: '15-A', name: '무안·탄도만 갯벌', meta: '조간대', speciesIds: ['spoonbill', 'chinese_egret', 'hooded_crane', 'common_reed'] },
+            { code: '15-B', name: '신안·증도 갯벌', meta: '염습지·도서', speciesIds: ['otter', 'leopard_cat', 'red_clawed_crab', 'camellia', 'black_tailed_gull'] }
+          ]
+        },
+        '06': {
+          province: '전남·경남 · 백두대간 남부',
+          provStat: '전남 44종 · 경남 34종 (식물 12·어류 6)',
+          nativeBreakdown: '자생생물 61,230종 중 지리산권 기록 7,150+종 · 동물 4,090 · 식물 1,780 · 균류·기타 1,280',
+          title: '지리산·섬진강 거점',
+          summary: '구상나무·신갈나무 등 백두대간 남부 대표 자생수목과 반달가슴곰·팔색조·수달·세뿔투구꽃·광릉요강꽃 등 11종이 서식합니다.',
+          subzones: [
+            { code: '06-A', name: '구례·지리산 화엄', meta: '해발 950m', speciesIds: ['black_bear', 'flying_squirrel', 'korean_pitta', 'korean_fir', 'mongolian_oak', 'three_horned_monkshood', 'ladys_slipper', 'leafless_orchid'] },
+            { code: '06-B', name: '하동·섬진강 본류', meta: '하천 수계', speciesIds: ['otter', 'korean_bullhead', 'leopard_cat'] }
+          ]
+        },
+        '07': {
+          province: '전라남도 · 남해안',
+          provStat: '전남 출현 44종 (조류 14·식물 12)',
+          nativeBreakdown: '자생생물 61,230종 중 남해안 습지 6,630+종 · 동물 3,910 · 식물 1,490 · 균류·기타 1,230',
+          title: '순천만·남해안 습지 거점',
+          summary: '갈대·동백나무 등 남해안 자생식물과 흑두루미·저어새·노랑부리백로·팔색조·대흥란 등 11종이 찾아오는 대표 연안 습지입니다.',
+          subzones: [
+            { code: '07-A', name: '순천·대대포 갈대밭', meta: '연안 염습지', speciesIds: ['hooded_crane', 'whooper_swan', 'chinese_egret', 'common_reed', 'leafless_orchid'] },
+            { code: '07-B', name: '보성·벌교 갯벌', meta: '조간대·산림', speciesIds: ['spoonbill', 'otter', 'leopard_cat', 'korean_pitta', 'flying_squirrel', 'camellia'] }
+          ]
+        },
+        '08': {
+          province: '경상남도 · 내륙습지',
+          provStat: '경남 출현 34종 (식물 11·어류 6)',
+          nativeBreakdown: '자생생물 61,230종 중 낙동강 내륙습지 5,320+종 · 동물 3,180 · 식물 1,290 · 기타 850',
+          title: '창녕 우포늪 거점',
+          summary: '갈대·참개구리·까치 등 담수습지 자생종과 가시연꽃·수달·큰고니·삵·꼬치동자개가 공존하는 내륙 습지입니다.',
+          subzones: [
+            { code: '08-A', name: '창녕·우포 본늪', meta: '내륙 담수습지', speciesIds: ['prickly_lily', 'otter', 'whooper_swan', 'common_reed', 'black_spotted_frog'] },
+            { code: '08-B', name: '창녕·목포늪', meta: '배후 습지', speciesIds: ['leopard_cat', 'korean_bullhead', 'korean_magpie'] }
+          ]
+        },
+        '16': {
+          province: '경상남도 · 남해 도서',
+          provStat: '경남 출현 34종 (식물 11·무척추 5)',
+          nativeBreakdown: '자생생물 61,230종 중 한려해상 도서 5,840+종 · 동물 3,420 · 식물 1,360 · 해조·기타 1,060',
+          title: '거제·한려해상 거점',
+          summary: '동백나무·괭이갈매기 등 남해 도서 자생종과 팔색조·수달·저어새·삵·하늘다람쥐가 함께 서식합니다.',
+          subzones: [
+            { code: '16-A', name: '거제·학동 연안', meta: '해안 암반·숲', speciesIds: ['otter', 'leopard_cat', 'korean_pitta', 'camellia'] },
+            { code: '16-B', name: '통영·한산도', meta: '도서 연안', speciesIds: ['spoonbill', 'flying_squirrel', 'black_tailed_gull'] }
+          ]
+        },
+        '09': {
+          province: '부산광역시 · 낙동강',
+          provStat: '부산 출현 10종 (식물 6·무척추 2)',
+          nativeBreakdown: '자생생물 61,230종 중 부산·낙동강 하구 4,790+종 · 동물 2,860 · 식물 1,120 · 기타 810',
+          title: '낙동강 하구 삼각주 거점',
+          summary: '갈대·고라니·까치 등 하구 자생종과 큰고니·저어새·수달·붉은발말똥게·가시연꽃이 관찰되는 남부 삼각주 생태계입니다.',
+          subzones: [
+            { code: '09-A', name: '사하·을숙도', meta: '하구 삼각주', speciesIds: ['whooper_swan', 'otter', 'common_reed', 'water_deer', 'korean_magpie'] },
+            { code: '09-B', name: '명지·대마등 사주', meta: '모래톱', speciesIds: ['spoonbill', 'leopard_cat', 'red_clawed_crab', 'prickly_lily'] }
+          ]
+        },
+        '10': {
+          province: '경상북도 · 백두대간 중부',
+          provStat: '경북 출현 28종 (식물 11·곤충 5)',
+          nativeBreakdown: '자생생물 61,230종 중 경북 백두대간 6,340+종 · 동물 3,680 · 식물 1,540 · 균류·기타 1,120',
+          title: '소백산·울진 생태 거점',
+          summary: '소나무(금강송)·신갈나무 등 산림 자생수목과 여우·산양·하늘다람쥐·붉은점모시나비·복주머니란이 이어집니다.',
+          subzones: [
+            { code: '10-A', name: '영주·소백산', meta: '해발 820m', speciesIds: ['red_fox', 'flying_squirrel', 'apollo_butterfly', 'mongolian_oak', 'pokjumeoni'] },
+            { code: '10-B', name: '울진·왕피천 계곡', meta: '산림 계곡', speciesIds: ['goral', 'otter', 'korean_bullhead', 'korean_red_pine'] }
+          ]
+        },
+        '11': {
+          province: '제주특별자치도 · 화산섬',
+          provStat: '제주 출현 56종 (전국 최다 · 식물 30)',
+          nativeBreakdown: '자생생물 61,230종 중 제주 권역 최다 9,820+종 · 동물 5,140 · 식물 2,380 · 해조·균류 2,300',
+          title: '제주 한라산·곶자왈 거점',
+          summary: '구상나무·동백나무 등 제주 자생·고유종과 한란·팔색조·저어새·수달·붉은점모시나비가 공존하는 화산섬 생태계입니다.',
+          subzones: [
+            { code: '11-A', name: '서귀포·돈내코', meta: '상록수림·한라산', speciesIds: ['korean_orchid', 'korean_fir', 'camellia', 'korean_pitta', 'spoonbill'] },
+            { code: '11-B', name: '제주·물영아리오름', meta: '분화구 습지', speciesIds: ['otter', 'leopard_cat', 'apollo_butterfly'] }
+          ]
+        },
+        '12': {
+          province: '경상북도 · 동해 도서',
+          provStat: '경북 출현 28종 (도서 고유 생물)',
+          nativeBreakdown: '자생생물 61,230종 중 울릉·독도 도서 3,120+종 · 동물 1,790 · 식물 780 · 해조·기타 550',
+          title: '울릉도·독도 해양 거점',
+          summary: '섬백리향·괭이갈매기 등 동해 도서 고유·자생종과 해안 절벽 서식 동물이 어우러진 화산섬 생태계입니다.',
+          subzones: [
+            { code: '12-A', name: '울릉·나리분지', meta: '화산 분지', speciesIds: ['ulleung_thyme', 'goral', 'pokjumeoni', 'camellia'] },
+            { code: '12-B', name: '독도·동도 연안', meta: '해양 암초', speciesIds: ['black_tailed_gull', 'otter', 'spoonbill'] }
+          ]
+        }
+      };
+
+      const speciesList = [
+        {
+          id: 'goral', kind: 'animal', kindLabel: '동물 · 포유류', name: '산양', englishName: 'Long-tailed Goral', sci: 'Naemorhedus caudatus',
+          grade: '멸종위기 I급', iucn: 'IUCN VU', regions: ['01', '02', '10', '12', '13', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBRrsXdX4Hz0zWAYuZPwaYfwo2QGszVAVHtH_3wjKxPowMdpmLdgLVbHhDxG17tsCC7HZhmWaHL_HAQw8ywCzSId6s_AN92LDA6NcKx2I6jJXA1Cg4IAhT6dP20AHMd_dwClxGyNSGoZrmviQ-pPZCjEA4si57yFq-d5aHyuoBwYMMBTR39fGj__d1WGdV3a1PL8ER71L1GcS6hH5a18kBrLX_-E0If0f8MJePo7oepo8wmAiF8e0caJONtyqLSSDyVNRuC',
+          sizeWeight: '115~130cm · 25~35kg', population: '약 1,000~1,200개체', diet: '참나무 잎, 산철쭉, 이끼', breeding: '10~11월 교미 · 주행성',
+          short: '가파른 바위 절벽을 오르내리는 한국 대표 고산 포유류입니다.',
+          ecology: '해발 500m 이상 바위 절벽과 산림 경계에 서식하며 빙하기 시절 형태를 간직한 "살아 있는 화석"입니다.',
+          threat: '도로 건설에 따른 서식지 단절과 겨울 폭설 고립 피해 · 설악산·월악산 종복원 및 생태통로 관리 중입니다.',
+          source: '국립생태원 · 2026.12.01'
+        },
+        {
+          id: 'black_bear', kind: 'animal', kindLabel: '동물 · 포유류', name: '반달가슴곰', englishName: 'Asiatic Black Bear', sci: 'Ursus thibetanus',
+          grade: '멸종위기 I급', iucn: 'IUCN VU', regions: ['06'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBq2BYvNrNMRUTVLpaxMZDXqV0TEy5bX8esu_-2qPaJI2tU5KQ27-BPi_XQlkFkHrEkBH4GCwXJsmbaP8r5suFahGHWAnScuUfZtk0j5nYrBRnSK68-Y8JNaFt7Kjn16ZyuoW80aSDXN4Ent5FLtvF1_Bnf7XRgD289tVlTYP739dtNX4q6mVdZYaWgNrmJ-ScQ69zqatQ_2FgmGW07uFpi8A5rIC3kPgD76UssXfRYqUvW0dcmTPgF5lQ0qER5awwUC4Glqg',
+          sizeWeight: '130~190cm · 100~150kg', population: '지리산 일대 85+개체', diet: '도토리, 산열매, 어린 순', breeding: '6~7월 교미 · 12~3월 동면',
+          short: '가슴에 선명한 V자 흰 무늬가 있는 우리나라 대표 대형 산림 포유류입니다.',
+          ecology: '참나무류 도토리와 산열매가 풍부한 활엽수림을 선호하며 겨울에는 바위 굴에서 동면합니다.',
+          threat: '과거 밀렵·올무·서식지 파편화로 줄었으나 2004년 지리산 방사 이후 개체군이 안정 회복 중입니다.',
+          source: '국립공원공단 · 2026.12.01'
+        },
+        {
+          id: 'red_fox', kind: 'animal', kindLabel: '동물 · 포유류', name: '여우', englishName: 'Red Fox', sci: 'Vulpes vulpes',
+          grade: '멸종위기 I급', iucn: 'IUCN LC', regions: ['10'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHHc2bzNP38eF0fkUW4K-o-klwLEoB4oR6Tj-80BS0HnDekr99bGEkogX2mMvAuU71sWV-e0EAxAP-o7coQa8I81CNbkHPpNCQu9vKshIg1Q4inOGFY-iJSZvnYj7UfStiQ_PWtSDwWz1FHYfHpxIp7kLtEhAdtFoSpDUhnivEkA8YO8tbzye76m-x4SgRtpXxryCxWD6IhoW2xeTcSsOSmMuVN7l9ncwUuo-1Fi1s24OiV3EfXg2v-6M',
+          sizeWeight: '60~80cm · 4~7kg', population: '소백산 일대 90+개체', diet: '들쥐, 작은 새, 산열매', breeding: '1~2월 교미 · 야행성',
+          short: '산림과 농경지 경계에서 살아가며 생태계 균형을 조절하는 토종 포식자입니다.',
+          ecology: '구릉성 산림과 풀밭 경계에 굴을 파고 가족 단위로 새끼를 기르며 설치류 개체수를 조절합니다.',
+          threat: '1970년대 살서제·남획으로 사라졌으나 2012년 소백산 복원 방사 후 야생 3세대 자연 번식에 성공했습니다.',
+          source: '국립공원공단 · 2026.12.01'
+        },
+        {
+          id: 'otter', kind: 'animal', kindLabel: '동물 · 포유류', name: '수달', englishName: 'Eurasian Otter', sci: 'Lutra lutra',
+          grade: '멸종위기 I급', iucn: 'IUCN NT', regions: ['01', '02', '04', '06', '08', '10', '11', '12', '13', '14', '15', '16'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCkGguDDYkW9ZFQ_FCOHcN8Um3rIvY5sT9JENpPc8NITj1PxySyIrhV1YLX9urZUd3QMmADCkeNEd4j0Lgg7MQ2okuLCKA-ztm4oVH9zWp2XyuJJgXtOSqQpRbtzVRUzd7stu5jnG882NgaIpiKia1wS0S7OkVDVFKrbF2Zb_cvy9R2zfNzfyNdu8ZfIUGSdrJ6ZKlbQ4ryMGZZvEC3JNvr7_3_IEC1qDJFcZAIZmISAjyznY9jieM2DRFul8pJkEpN',
+          sizeWeight: '65~80cm · 6~10kg', population: '전국 수계 분산 서식', diet: '잉어·메기 등 어류, 가재', breeding: '연중 번식 · 야행성',
+          short: '맑은 하천과 습지의 건강성을 보여주는 수생 생태계 최상위 지표종입니다.',
+          ecology: '물갈퀴와 2중 방수 털로 차가운 물속에서도 민첩하게 사냥하며 하천변 바위 틈을 보금자리로 삼습니다.',
+          threat: '하천 직강화·수질 오염·로드킬이 위협이며 전국 16개 거점 생태통로와 인공 보금자리를 관리 중입니다.',
+          source: '국립생태원 · 2026.11.30'
+        },
+        {
+          id: 'spoonbill', kind: 'animal', kindLabel: '동물 · 조류', name: '저어새', englishName: 'Black-faced Spoonbill', sci: 'Platalea minor',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['03', '05', '07', '09', '11', '15', '16'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDzyg6aoHcqdtbVLHk5gqLJfgUHFYJynXGurv6hzC6jKv7rcEJ9hj2FLGsS9fBc6CmPmmxYHqqTl4d15N2kJbhl2FWz0S3StHZL45i-GHnH7VmbgZ0qIPsi0AnuswN47mboaKPd03OFNfui8P207ogV7ewBORjLXPu20D_4oR8GJe8sW_INl5441zlynt5Dy8FPNqsCUCwy8-MhJ8gau5teWTLzfwXKitf2jxOZFY7ESouj6do4JaZ6jppynkoTVNPCrmy8IlmUWw',
+          sizeWeight: '체장 약 74cm · 1.2~1.7kg', population: '국내 번식 1,640+쌍', diet: '망둥어, 작은 새우, 갯지렁이', breeding: '4~7월 무인도서 집단 번식',
+          short: '주걱 모양 부리로 갯벌을 저으며 먹이를 찾는 세계적 희귀 물새입니다.',
+          ecology: '전 세계 번식 개체군의 약 90%가 한반도 서해안 무인도서에서 번식하며 얕은 갯벌에서 먹이를 찾습니다.',
+          threat: '갯벌 상실과 번식지 교란이 위협이나 한국의 갯벌 유네스코 등재로 서식지 보호가 강화되었습니다.',
+          source: '해양생태정보포털 · 2026.11.25'
+        },
+        {
+          id: 'hooded_crane', kind: 'animal', kindLabel: '동물 · 조류', name: '흑두루미', englishName: 'Hooded Crane', sci: 'Grus monacha',
+          grade: '멸종위기 II급', iucn: 'IUCN VU', regions: ['02', '07'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIPp8C71hlLBbHEUvrtIXIX3F9UUw9408XNsHOqUQR6VZvkEPxs4ZoS5gLITWyv3fYK47G0HSwliE-NMQJJ_Y66aI06e4kiPgUaAraxeu8r1yP4yma75ly_q4a5wS8RzRt3rJPZeFf-x9ZCE1yfWO-ZJCym2DLMPQfH-__g8-aI3WFxnWjhGmwdIcYRklkWn_3zAEwmrx0EWpyYnZvScUjlB38bhPPAdPzbfh1U1AwKzRPKtAts4e8ypEO2evU',
+          sizeWeight: '체장 약 95cm · 3.3~4.5kg', population: '국내 월동 7,240+개체', diet: '낙곡(벼), 갈대 뿌리', breeding: '11~3월 국내 월동',
+          short: '검은 몸과 하얀 목이 대비되는 우아한 겨울 철새로 순천만·철원을 찾습니다.',
+          ecology: '시베리아 타이가 습지에서 번식한 뒤 매년 가을 한반도로 이동해 갯벌과 친환경 논에서 겨울을 납니다.',
+          threat: '전봇대 철거 및 친환경 논 보전으로 순천만·철원 연계 7,240여 개체가 안정적으로 월동 중입니다.',
+          source: '순천만습지센터 · 2026.12.01'
+        },
+        {
+          id: 'whooper_swan', kind: 'animal', kindLabel: '동물 · 조류', name: '큰고니', englishName: 'Whooper Swan', sci: 'Cygnus cygnus',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['02', '04', '05', '08', '09'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBPnjJtzt5iKvxOQ0MKzKlVjeEBHOm8zOfctyoDjKKjkp6RyIR4V9qKUqsgbqikc5UyNf373RFpVN3HhgPMwVI-EJt3MnY24ar10Pq-y2PhYLbpLRJxN3KUa13Uz3fCOr3KZk7lKBc8tvNJ41_CQu8Qri78R5oFIHXLIcp05QyaB2x-8gxwjL70YyFAi0JKv2o1v2gszl86Cl85ow0ZWHPCjloEPF45KIpSCvGdYDO2f3lRdI1xKvKOkbMld1lI',
+          sizeWeight: '체장 약 150cm · 8~11kg', population: '국내 월동 4,890+개체', diet: '수생식물 뿌리·줄기', breeding: '겨울 철새 · 담수호 월동',
+          short: '긴 목을 물속에 넣어 수생식물 뿌리를 먹는 대형 겨울 철새입니다.',
+          ecology: '온몸이 순백색이고 부리의 노란 무늬가 콧구멍을 넘어 뾰족하게 뻗어 있어 고니와 구별됩니다.',
+          threat: '담수 습지 준설과 레저 활동 교란이 위협이며 낙동강 하구·우포늪 먹이 터를 보전 중입니다.',
+          source: '국립생태원 · 2026.11.27'
+        },
+        {
+          id: 'gold_frog', kind: 'animal', kindLabel: '동물 · 양서류', name: '금개구리', englishName: 'Gold-spotted Pond Frog', sci: 'Pelophylax chosenicus',
+          grade: '멸종위기 II급', iucn: 'IUCN VU', regions: ['02', '03', '04'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAlFfuRnFfVJb5d7lK7ZnJgSTvaNLr8vpQpfr-pKruSCCufk0wBPhKzuil0iPOVFhCT98Y2cvp0NsDz6rnwfM4w9Wp8RPdOFnOIHsfnTdb6YIRGjfncroqmbRopGv3LnoVlpsON4Xc8wuGVJU032gnOgLXymkOJ4QHZ7wkKN2Y_nIhx8pUJSslkw3_VPQ4kdfwkyygdOOE0hA5xzEV7Hs6Xz7Sb5DybcBF0XXLXU4x4mNVA_lY8e-2asXqebvDUW0wLknMc3kTyBcXM',
+          sizeWeight: '체장 4~6cm · 소형 양서류', population: '국지적 서식지 214곳', diet: '수서곤충, 거미', breeding: '5~7월 번식',
+          short: '등 양옆에 선명한 금빛 줄무늬가 있는 한국 고유종 양서류입니다.',
+          ecology: '멀리 뛰지 않고 물가 수초 사이에 머무르며 울음주머니가 작아 조용한 울음소리를 냅니다.',
+          threat: '콘크리트 수로화와 농약 살포가 위협이며 태안 두웅습지·강원 양구 일대 대체 서식지를 복원 중입니다.',
+          source: '국립생태원 · 2026.11.20'
+        },
+        {
+          id: 'ladys_slipper', kind: 'plant', kindLabel: '식물 · 난초과', name: '광릉요강꽃', englishName: "Japanese Lady's Slipper", sci: 'Cypripedium japonicum',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['01', '03', '06'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBbHLeHfOx4s7Qjzu3mdsgKfTTLz5OgNUXmn_83f_jl9tCZYCV1hpZylEsmOM2FJiucDr1QbVj__HXZz_ULbU-p6WzPytyXfYbekS7s5tbYWtf01Mky3KufC7xqz1N_SK-538qGoGXLKnyPe0iytJxUOmxE6sfvc5ZG6ABJ8Z70ml_JGUVDQivLRFNoKvM89BJta1V2n26pHiFvNVeATvHWEC1HWRdhIHoEWX8JFznQ6TA33mVtpx3bJnAUZ7UTL44',
+          sizeWeight: '높이 20~40cm · 부채꼴 잎', population: '국내 자생지 10여 곳 군락', diet: '반음지 활엽수림 · 균근 공생', breeding: '4~5월 개화 · 다년초',
+          short: '주름진 부채꼴 잎과 요강 모양 꽃주머니를 가진 국내 최고 희귀 난초입니다.',
+          ecology: '낙엽활엽수림 아래 물 빠짐이 좋은 반그늘에서 자라며 토양 속 특정 곰팡이와 공생해야 생장합니다.',
+          threat: '불법 채취와 산림 훼손이 위협이며 자생지 보호 울타리 설치 및 인공증식 연구를 진행 중입니다.',
+          source: '국립수목원 · 2026.12.01'
+        },
+        {
+          id: 'pokjumeoni', kind: 'plant', kindLabel: '식물 · 난초과', name: '복주머니란', englishName: 'Siberian Lady Slipper', sci: 'Cypripedium macranthos',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['01', '10', '13', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDH5r_A_kedrY5uZ6cDm7MOenvdF9sGg4FOQ2sbdnaHUaegi5hYJXSq0R7H_ALSY7pLnayrwuKfC5dFmGxKQUntbAjHAeAyLOlMbCZS50MYnjkl7gIxnhAbR4sym50Gh_JYK-shAiFAMoQIEoXbTy_7PAjkkYuxJozkpDNk2rGSAM0Bs11C4QSgZ6j-xG9G9G7v8YgoFxsb9u4DHeeTO8bmnBmJyNfkyIo4zg86ULUsSY9-rycSTxRFNSIwpUqDbYqc3FeM',
+          sizeWeight: '높이 25~45cm · 홍자색 꽃', population: '백두대간 고산 국지 분포', diet: '고산 초지·숲 가장자리', breeding: '5~6월 개화 · 다년초',
+          short: '복주머니를 닮은 선명한 홍자색 꽃이 피는 백두대간 대표 희귀 식물입니다.',
+          ecology: '해발고도가 높은 산지의 양지바른 숲 가장자리에서 자라며 뒤영벌 등 곤충이 수분을 돕습니다.',
+          threat: '관상용 굴취와 답압이 위협이며 오대산·설악산 일대 특별보호구역으로 지정 관리 중입니다.',
+          source: '국립생태원 · 2026.11.29'
+        },
+        {
+          id: 'prickly_lily', kind: 'plant', kindLabel: '식물 · 수련과', name: '가시연꽃', englishName: 'Prickly Water Lily', sci: 'Euryale ferox',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['08'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrA0ywpyK4WCUBAii7uElrVzzY0Byitqpje71HvZcEm0_AM8RTRgz3LewpDywptWTONMBFkLoJQ_G_RajLALYlKOxclUORX4NNKQ-F6LTtpvjIMnXv6i9tLaVdruF-yPRO8HcUOBDIcMUjgfITV9xtD-4d7S2xLsCoGkFI45VmuvH9g8k7NR4rnvHDCdFsxc3b1TOlOeBvuVnFab-XOeKy2BAhqd2Wmqu4hZhJRqG1c4VR7NE-oUYn2ME4mU5b-MNd85h6Q3Ig',
+          sizeWeight: '잎 지름 30~150cm', population: '우포늪 등 20여 습지 분포', diet: '수심 0.8~1.5m 담수호', breeding: '7~9월 개화 · 한해살이',
+          short: '지름 1m가 넘는 둥근 잎에 가시가 돋아 있는 신비로운 토종 수생식물입니다.',
+          ecology: '국내 자생 식물 중 가장 큰 잎을 자랑하며 낮에 잎을 뚫고 올라온 자줏빛 꽃을 피웁니다.',
+          threat: '습지 매립과 외래식물이 위협이나 창녕 우포늪 대규모 군락 복원 및 종자은행 보존을 추진 중입니다.',
+          source: '국립생태원 · 2026.11.30'
+        },
+        {
+          id: 'korean_orchid', kind: 'plant', kindLabel: '식물 · 난초과', name: '한란', englishName: 'Cold-growing Cymbidium', sci: 'Cymbidium kanran',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['11'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEz8woXjehnjPHEr0EcUdb5mpL8NUFl2SFE0YrDRSXUm1-A8Vn76sNNmftKhQFpgXZQgm61apsF1GwN2qIu69FeWSZQBxpFen_qx7npE36jnjqjmwp4czsY6DPHNl9Lp3bdKXOZDXyOAKxDzghnlkzdKglf5_EFp_r692CmAGMNG5bGyinmEziQR8AQnFcTwmHDPnXQbNCGxNcufZOX7oo3jxQiaOPA5EWJEfLtxHQIyCPftakES5wxsS736Kjhcw',
+          sizeWeight: '잎 길이 25~50cm', population: '제주 한라산 남사면 소수 군락', diet: '난대 상록수림(곶자왈)', breeding: '11~1월 겨울 개화 · 상록초',
+          short: '한겨울에도 푸른 잎을 유지하며 고고한 향기를 내는 제주 자생 희귀 난초입니다.',
+          ecology: '한라산 남쪽 해발 150~500m 상록활엽수림 아래 습윤한 부식토에서 자라며 겨울에 꽃을 피웁니다.',
+          threat: '남획과 자생지 건조화가 위협이며 천연기념물 제191호 자생지 24시간 감시 및 증식 이식을 진행 중입니다.',
+          source: '세계유산본부 · 2026.11.22'
+        },
+        {
+          id: 'leopard_cat', kind: 'animal', kindLabel: '동물 · 포유류', name: '삵', englishName: 'Leopard Cat', sci: 'Prionailurus bengalensis',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['01', '02', '04', '07', '08', '13', '14', '15'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrANM1ZQ-VFhRESFwmVmUYQlFFj7gE8a6fRq_YeiLcrSriETF3NYm6R-jPdM223i0RJGIxsQnvZwcw9f5jXdVY-arSuriboqbNsNIS0nT_MJELh2b0eT3YWkdmcgtJmyOCtA1QG38J2kYz6Ju0MO29YYFWRYBt1PKXYxnEk58wVJ9XwL3O0McBj-3L7ypK3xqINWH2j1IVpqf1PaimrYcQuWpqKXWnzPF23D78CdqHuGTUyaBZSjjg3tvSLKE210',
+          sizeWeight: '몸길이 55~90cm · 3~7kg', population: '전국 산림·하천변 3,000여 개체 추정', diet: '설치류·조류·양서류', breeding: '연 1회 2~4마리 출산',
+          short: '우리나라 야생에 유일하게 남은 토종 고양잇과 맹수로 생태계 최상위 조절자 역할을 합니다.',
+          ecology: '계곡과 습지 주변 우거진 수풀에 은신하며 야간에 활동합니다. 헤엄을 잘 쳐 하천변에서도 자주 관찰됩니다.',
+          threat: '도로 로드킬과 서식지 단편화가 주요 위협이며, 생태통로 설치와 하천 습지 보전이 추진되고 있습니다.',
+          source: '국립생태원 · 2026.11.26'
+        },
+        {
+          id: 'flying_squirrel', kind: 'animal', kindLabel: '동물 · 포유류', name: '하늘다람쥐', englishName: 'Siberian Flying Squirrel', sci: 'Pteromys volans',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['02', '03', '06', '07', '13', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoPsDtvhWQwvX75TELaqF0I7no9f5pAdqBc7H4FLHzMQgjNvbOA1enUAxr7I97MtaUEsTB05U06PhT-GDeUmT6VAG7gXlnmUqyZ-nCNM_o9-dbDDC2CK1vPm7sN-i5XJfCvT3k6D2ZnJuqbVr91x1f1PIvGAUM_Q_AvwUsjJbJU0e_-nTH14eqmRR4oOFlVc1i8upshDAVWfjjKgkDKtplb8_x1qUjr5s-Q3a9T2EeMlU6qZ7q1qGj8jpmM7HQgT2c3Q',
+          sizeWeight: '몸길이 15~20cm · 100~150g', population: '태백산맥·백두대간 노령림 분포', diet: '잣·도토리·나무껍질·새순', breeding: '연 1~2회 2~5마리 출산',
+          short: '앞다리와 뒷다리 사이의 비막을 펼쳐 나무 사이를 수십 미터 활공하는 야행성 다람쥐입니다.',
+          ecology: '딱따구리가 파놓은 고목의 나무 구멍을 둥지로 삼으며, 주로 침엽수와 활엽수가 섞인 오래된 숲에 삽니다.',
+          threat: '고목 벌채와 산림 개발로 둥지 터가 줄고 있으며, 천연기념물 제328호로 지정해 서식 숲을 보호하고 있습니다.',
+          source: '국립공원공단 · 2026.11.24'
+        },
+        {
+          id: 'korean_bullhead', kind: 'animal', kindLabel: '동물 · 어류', name: '꼬치동자개', englishName: 'Korean Stumpy Bullhead', sci: 'Pseudobagrus brevicorpus',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['03', '05', '12', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsQjsxo_JXbcxCf7KZt9FUYa4V3YsH-feyajHkzGjAQjfahalRH5dFMIRrxqm57GrG562ja4q28hW_itO3ZQh-4UE1gCT9Vt7mHXBL8povvfqYo001CKz1fYm2KKmM7OaODp1hwA1D4bvhjFkGHBGADRXYSFsQ9FpOdcDlrL1uv9oVyGcmJ_Pk_Z9YT0uF0tHimheTRwECeXnxxFndu0icGWGkJaYwImvcKY1eE5Y5uDF0Rx2k0uYZca7fzhLHviWrNA',
+          sizeWeight: '몸길이 8~12cm', population: '낙동강·금강 상류 일부 수계 잔존', diet: '수서곤충·작은 갑각류', breeding: '5~7월 자갈 밑 산란',
+          short: '우리나라 하천 상류의 맑은 여울에만 사는 한국 고유종 민물고기로, 입 주변 수염이 특징입니다.',
+          ecology: '유속이 빠르고 바닥에 큰 돌과 자갈이 깔린 청정 계류에 살며, 낮에는 돌 틈에 숨어 있다 밤에 먹이를 찾습니다.',
+          threat: '하천 보 건설과 수질 오염으로 서식지가 급감해 멸종위기 I급 및 천연기념물 제455호로 지정·복원 중입니다.',
+          source: '국립낙동강생물자원관 · 2026.11.21'
+        },
+        {
+          id: 'apollo_butterfly', kind: 'animal', kindLabel: '동물 · 곤충류', name: '붉은점모시나비', englishName: 'Red-spotted Apollo', sci: 'Parnassius bremeri',
+          grade: '멸종위기 I급', iucn: 'IUCN LC', regions: ['02', '04', '14', '15'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrC3lzsXzt-dpY65-qt9HwzgHlLqkoJzsPP6lpO1dxPtpBXEz7AQCupNyBT8LCwiIVdLCmPDl2CKog1qJfd8hDTXrcIz7P_nUAsyXfcMfRCLzLpMBq5gXv_3AsssfErWALzamsdU7Jzvp5m1bbb_3PF75PEa_cU0I__VMIgwsaMD1l07Y57PMK9X7nKgYsGW1JsDXZ2OkgajcDa5Z1FArNDJCJ4onfxcT976wygx_NzXaz330TJ1_Qinn6mXeClRH8mNOXY',
+          sizeWeight: '날개 편 길이 55~75mm', population: '삼척·의성 등 일부 산간 초지 분포', diet: '기린초(유충) · 엉겅퀴 꿀(성충)', breeding: '연 1회 5~6월 우화',
+          short: '반투명한 흰 날개 위에 선명한 붉은 점무늬가 수놓아진 고산·산간 초지성 희귀 나비입니다.',
+          ecology: '햇빛이 잘 드는 산간 양지바른 바위 지대와 초지에서 기린초를 먹이식물로 삼아 자라며 5~6월에 우아하게 날아오릅니다.',
+          threat: '기후 온난화와 초지 천이(숲으로 변함)로 기린초 군락이 줄어 서식지 풀베기 관리와 증식 방사를 병행합니다.',
+          source: '환경부 · 2026.11.25'
+        },
+        {
+          id: 'musk_deer', kind: 'animal', kindLabel: '동물 · 포유류', name: '사향노루', englishName: 'Siberian Musk Deer', sci: 'Moschus moschiferus',
+          grade: '멸종위기 I급', iucn: 'IUCN VU', regions: ['01', '13'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsVl8MwDvIG6t_5GzLhIe31wnRxVplrxBBPOY0IOGgiJsiqypSPrh5cVG7EYyxEDeynsZngv7ivvZ5Fw_VnnruXWD4w4rCkI34HlqFHHG9rHtYzfpkUakNuppXLHacCY_9yyxhdtbfbDbdMhEPqj8iRo97Ba17DY09Rrv6SwZBJoPKFlH-AJeS2c6BRNsUvh0BElxkOrymC5zXh5vW2d2gBntD4huFpmwzINXhLSSSRFViJZ7HvFX-cCwSEQ',
+          sizeWeight: '몸길이 70~90cm · 7~17kg', population: '강원·DMZ 일대 40여 개체 추정', diet: '소나무·전나무 잎, 지의류, 이끼', breeding: '11~12월 교미 · 5~6월 출산',
+          short: '뿔이 없는 대신 수컷에게 긴 송곳니가 발달한 아고산 침엽수림의 희귀 포유류입니다.',
+          ecology: '해발 1,000m 안팎의 바위 절벽과 침엽수림 경계에서 단독 생활하며 나무에 서식하는 지의류를 즐겨 먹습니다.',
+          threat: '과거 사향 채취를 위한 밀렵과 서식지 축소로 급감해 멸종위기 I급·천연기념물 제216호로 보호 중입니다.',
+          source: '국립공원공단 · 2026.12.01'
+        },
+        {
+          id: 'lenok_trout', kind: 'animal', kindLabel: '동물 · 어류', name: '열목어', englishName: 'Manchurian Trout', sci: 'Brachymystax lenok',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['01', '02', '13'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCncIC31J4vLIW5TlydjMEyLZsv8DXLkXSWUorRaeFR_bwjevrtZfOcl6IT7NMCuXgpPPxcudpprHxP-TZVI5Q_VDi3JgQCd-275U2uozb8KZf5xPB5tzKNq2j9_teESTHetyjafhR9yWNRK034msl-f9DdFDhd7NCBSaK8urJQ2FaeATJF_QTQwWPpJIHeAx6Wockzm592uPrOGtk9NEgLPYYYNAyC1Qk2snvgxw2gaQ1LCuR-BGeIKHzSeXlt',
+          sizeWeight: '몸길이 30~60cm', population: '강원·경북 최상류 계곡 잔존', diet: '수서곤충·작은 물고기·개구리', breeding: '4~5월 자갈 여울 산란',
+          short: '수온 20℃ 이하의 차갑고 맑은 계곡 최상류에만 사는 빙하기 유존종 민물고기입니다.',
+          ecology: '연어과 어류 중 민물에만 머무르는 냉수성 어종으로 설악산·화천·오대산의 깊은 소(沼)에서 서식합니다.',
+          threat: '기후 온난화로 인한 수온 상승과 계곡 보 설치가 위협이며 천연기념물 서식지 2곳을 엄격히 관리 중입니다.',
+          source: '국립수산과학원 · 2026.11.28'
+        },
+        {
+          id: 'hangyeryeong_herb', kind: 'plant', kindLabel: '식물 · 매자나무과', name: '한계령풀', englishName: 'Korean Leontice', sci: 'Leontice microrhyncha',
+          grade: '멸종위기 II급', iucn: 'IUCN VU', regions: ['01', '13'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDPzpP8I-vzvaFCySrHFnak21cV85UZh7zi-WSyleeGZ0cEUmkHm7uq9WJ-MBZOYSawl0DxBGrp8WtqA99lBM7L5kBrrezW-K33Ny7ah2w0QeuwwGTUscqr9HwPtT-WoFPZ9vHfOBuSt3HQ-40lhCPtwK8UxSj052fn-auZv15I1CSfOKnvrHlI-7s57_FXBJNeCNXSBBNfsxV04elQhgT9Np1qBqD70mvdEC67gzeKtDkyYVXRoN-cWni94J30MhObRFmO',
+          sizeWeight: '높이 25~40cm · 황색 꽃', population: '설악산 한계령·오대산 국지 자생', diet: '고산 낙엽활엽수림 부식토', breeding: '4~5월 개화 · 다년초',
+          short: '이른 봄 설악산 한계령의 눈을 뚫고 샛노란 꽃을 피우는 한국 대표 고산 희귀식물입니다.',
+          ecology: '해발 700m 이상 비옥한 활엽수림 아래에서 자라며 5월이면 열매를 맺고 여름에는 지상부가 시들어 휴면합니다.',
+          threat: '탐방객 답압과 불법 채취가 위협이며 설악산·오대산 자생지에 보호 울타리와 모니터링 구역을 운영합니다.',
+          source: '국립수목원 · 2026.11.29'
+        },
+        {
+          id: 'red_crowned_crane', kind: 'animal', kindLabel: '동물 · 조류', name: '두루미', englishName: 'Red-crowned Crane', sci: 'Grus japonensis',
+          grade: '멸종위기 I급', iucn: 'IUCN VU', regions: ['02', '03'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7p5Z-sbT9NsIQpL6Se8iI647S6QKx1QYvkMuPTI04zIAHKb9U91t8jKg5Uehl60A-ohWgzZcCPrXQ5CyssDt38mLtflMtSLUyM0V0OFMsGhH6x2CpcmW5CiSxoFV4BIfNDu3oP-F1dUq7OpxYxKxDktLilwcJe7x3ndzly3PZOA7CA3Izly-ePczN-nvBwozqhtPr4YEvhEs804epW359bvBHnMvsejqR8Efrywpyp2t6huC3-44A5phOuBnQrqJAtug',
+          sizeWeight: '체장 약 140cm · 7~10kg', population: '철원·연천·한강하구 약 1,500개체 월동', diet: '낙곡(벼), 미꾸라지, 다슬기', breeding: '11~3월 국내 월동',
+          short: '머리 꼭대기의 붉은 관모와 순백의 날개를 지닌 천연기념물 제202호 겨울 철새입니다.',
+          ecology: '가족 단위로 무리를 지어 철원 DMZ 무논과 한강하구 갯벌을 오가며 겨울을 나고 시베리아로 돌아갑니다.',
+          threat: '농지 개발과 전선 충돌이 위협이나 철원 민통선 무논 조성 및 먹이 나누기로 개체수가 꾸준히 늘고 있습니다.',
+          source: '국립생물자원관 · 2026.12.01'
+        },
+        {
+          id: 'water_shield', kind: 'plant', kindLabel: '식물 · 어항마름과', name: '순채', englishName: 'Watershield', sci: 'Brasenia schreberi',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['02'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAsPvI6OpkzrEKBUe4y4xOqhhwueQOJg5R6nVoThx3vEBO50ZTJXDvybx9mk_XoJZZWqnPCnOTWu7d1WaJx61DpKaMIpEy1qjm2A4v-z79RcRMzd3U1-F-H5QnFt9pj8jLI2d6rJc6pC002jq4APA-Kn9wxjgq8YgtbFonCU3UGZsvKZDNIonxrJi-BjTf-g-coEknQoeSg7oeR7uN6_F-2yidgut10UwYnd97xaOxknKiDEi2h-4pkMw3WK_YmJQ',
+          sizeWeight: '잎 길이 5~10cm · 부엽식물', population: 'DMZ·일부 산간 저수지 소수 자생', diet: '청정 담수 습지·약산성 못', breeding: '6~8월 개화 · 다년생 수초',
+          short: '투명한 점액질로 싸인 둥근 잎이 물 위에 떠 있는 청정 습지 지표 수생식물입니다.',
+          ecology: '영양염류가 지나치게 많지 않은 맑고 얕은 못과 습지에 뿌리를 내리며 여름에 자줏빛 작은 꽃을 피웁니다.',
+          threat: '수질 부영양화와 습지 매립으로 자생지가 크게 줄어 DMZ 일대 습지 보전지구에서 집중 보호하고 있습니다.',
+          source: '국립생태원 · 2026.11.24'
+        },
+        {
+          id: 'suwon_tree_frog', kind: 'animal', kindLabel: '동물 · 양서류', name: '수원청개구리', englishName: 'Suwon Tree Frog', sci: 'Dryophytes suweonensis',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['03', '04'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGj3wm14iAgcYbr3qkMqLW-CtqKm90_i4ZMgemTKHUBTTcJTjjxLg4whusNKIcfxMzAuKMsEjji28Y_GjCSbYdzIE9h4SPVyQACIKSojoIdDeTmd_1jGrxYDhdChVeFa48rPP20O3NaVkW9HKlw4hxIQgmNrLa6PTmSaV2rYLR_Z-OdgGMQd3yP04JxIYs6jO3NMOozLp3Gav9V5HpnKv7VtC6UySi9SLfak7L5KNyO5XoNqN_G7racI2TCE7KVvJx1g',
+          sizeWeight: '체장 2.5~4cm · 소형 양서류', population: '경기·인천·충남 평야 논습지 분포', diet: '작은 파리·거미·벼멸구', breeding: '5~7월 논물 산란',
+          short: '세계에서 오직 한반도 서부 평야 논습지에만 서식하는 한국 고유종 멸종위기 I급 양서류입니다.',
+          ecology: '청개구리와 닮았지만 벼 포기를 세로로 붙잡고 금속성의 빠른 울음소리를 내는 것이 특징입니다.',
+          threat: '수도권 택지 개발과 콘크리트 농수로화가 최대 위협이며 파주·강화 친환경 논습지 보전 사업을 진행 중입니다.',
+          source: '국립생태원 · 2026.11.27'
+        },
+        {
+          id: 'red_clawed_crab', kind: 'animal', kindLabel: '동물 · 갑각류', name: '붉은발말똥게', englishName: 'Red-clawed Crab', sci: 'Sesarma intermedium',
+          grade: '멸종위기 II급', iucn: 'IUCN NE', regions: ['03', '05'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBAMmgTBKKY4MNtYBjlx6UuHK7vEG0jrnLrPYLhDXbBO33Ma2AQqlu937fdptQ2jm7T1Wvx8YzOX6seesWixxMZebc6DcmVQqKarufA1OPl3qoan5FAVfUtj7NidNTyN_rhateTlJ-y3MDhSJWGHSNHxgwAoUHepYY7Sze95PyPICZVthLdoFiV1N6rUxwdOK2DDtBgKB7RgS2yXg2wRmELHY9IXR5BqDZ5ErPoKcqfFY0TgMRWidFlhkq6HqQm-_UtEw',
+          sizeWeight: '갑각 너비 2~3cm', population: '한강하구·서해안 기수역 갯벌 서식', diet: '갈대 부식질·갯벌 유기물', breeding: '6~8월 바다 방란',
+          short: '선명한 주홍빛 집게발을 지니고 강과 바다가 만나는 기수역 갈대숲에 구멍을 파고 사는 희귀 게입니다.',
+          ecology: '한강하구 장항습지와 강화 갯벌의 펄 지대 갈대밭에 서식하며 갯벌 유기물을 분해하는 중요한 역할을 합니다.',
+          threat: '하구둑 건설과 연안 매립으로 기수역이 사라져 멸종위기 II급 및 해양보호생물로 지정·관리하고 있습니다.',
+          source: '해양환경공단 · 2026.11.23'
+        },
+        {
+          id: 'korean_water_crowfoot', kind: 'plant', kindLabel: '식물 · 미나리아재비과', name: '매화마름', englishName: 'Korean Water Crowfoot', sci: 'Ranunculus trichophyllus var. kadzusensis',
+          grade: '멸종위기 II급', iucn: 'IUCN VU', regions: ['03'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdNNAVTvAPRBIGaXe9I0ZB_W7LDd7oVPF4CqBvWoNv5H5Z1D4IIFtZfV4vy7VJmVBPLbYu33WEXV67Gb3MESadEb98dyIxUZ6ijNe6f-e7cVQ_xmRgHek4Hc3oqAsa7_yfSX6XFG_i0rIEtc8fnhYUuxrqDtsfXrnrdPvt6iarKVheZqX3yM5RAcq1D-h-v7SztFTfPAi5VKHbpeEoIKqj8e7DpefN5exAhwqmp7AeOzF6SnRptxMwXA-BFKTu4RyupWtrw6nE9A',
+          sizeWeight: '줄기 30~80cm · 1cm 백색 꽃', population: '강화도 초지리·길상면 논습지 자생', diet: '맑은 얕은 논물', breeding: '4~5월 개화 · 수생식물',
+          short: '모내기 전 봄철 강화도 논물 위로 매화를 닮은 작은 흰 꽃을 피우는 대표적인 논습지 수생식물입니다.',
+          ecology: '겨울 동안 논바닥 흙 속에서 싹을 틔워 봄에 개화하며 친환경 무농약 논에서만 건강하게 자랍니다.',
+          threat: '제초제 사용과 경지 정리가 위협이나 강화 매화마름 군락지(람사르 습지) 내셔널트러스트 보전으로 지켜내고 있습니다.',
+          source: '국립수목원 · 2026.11.26'
+        },
+        {
+          id: 'oriental_stork', kind: 'animal', kindLabel: '동물 · 조류', name: '황새', englishName: 'Oriental White Stork', sci: 'Ciconia boyciana',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['04', '05'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrD_MPR1WmbElibxbJOMXW7QYJRlX1iYni6iD-685_VERoLzRt9mdD3Z5spCWkwyJcM4US5eGXVZ7nn3-T7xN7WxE3afGdLps5zrltI65_WgPcxvM39Yu88hib60SBmRe7gcQDBZ82DJsxX-TL-ldVCKhGFRB0QCNmPbU1a8TdQHf7k2mTGRvLRhEqYoniNdeqjJ8yOmKP92NUP9xw1zVq4UEF_m_Vd73dsysY9C07FUJvWqt1RRyXmNOTrgHdCz0PF8',
+          sizeWeight: '체장 약 112cm · 4~5kg', population: '예산·서산·금강 일대 180+개체 복원', diet: '미꾸라지·붕어·개구리·수서곤충', breeding: '3~6월 큰 나무 위 둥지 번식',
+          short: '우리나라 농경지 습지의 대표 대형 황새류로, 예산 황새공원 복원 사업을 통해 야생에 정착했습니다.',
+          ecology: '맑은 논과 하천 습지를 걸어 다니며 먹이를 사냥하며, 텃새 개체군과 월동 철새가 서해안을 오갑니다.',
+          threat: '농약 사용과 전신주 감전이 위협이었으나 친환경 무논 조성과 인공 둥지탑 보급으로 개체수가 회복 중입니다.',
+          source: '문화재청·예산황새공원 · 2026.11.30'
+        },
+        {
+          id: 'mongolian_racerunner', kind: 'animal', kindLabel: '동물 · 파충류', name: '표범장지뱀', englishName: 'Mongolian Racerunner', sci: 'Eremias argus',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['04'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLaKzhv_VrcHyEBILRRzeVgVpB4D-pkET5a7HfIdrXo53JdE06QGgnwtQ_EVmulCgbiURjAmvsyZogPIjAn1qTJNJ9TOB9io9LygiuoevjAbDto-1rsqPjh0vRkdnLimoJIA7_whhgxOGl9y971ei4lToeR6GdMo25_NXIMkxh8fN8ese2pO8hnewsoXxslcVw4iZ9Ivpn68w8_qjwibcNqDPrik5kQTjC8O68ytZW_gF6ZhdbWQQVtg1QZmgYey0qHKU34vWo',
+          sizeWeight: '몸길이 12~16cm', population: '태안 해안사구·일부 하천 모래톱 서식', diet: '메뚜기·거미·작은 곤충', breeding: '5~7월 모래 속 산란',
+          short: '등에 표범 무늬와 같은 둥근 반점이 흩어져 있어 이름 붙은 해안 사구·모래밭의 희귀 파충류입니다.',
+          ecology: '햇볕이 잘 드는 해안 사구의 띠풀과 갯그령 사이를 빠르게 달리며 모래 속에 굴을 파고 은신합니다.',
+          threat: '해안 사구 유실과 관광지 개발이 위협이며 태안 해안국립공원 사구 보호구역에서 서식지를 관리 중입니다.',
+          source: '국립공원공단 · 2026.11.24'
+        },
+        {
+          id: 'miho_spined_loach', kind: 'animal', kindLabel: '동물 · 어류', name: '미호종개', englishName: 'Miho Spined Loach', sci: 'Cobitis choii',
+          grade: '멸종위기 I급', iucn: 'IUCN EN', regions: ['04', '05'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrB2hhdueO6LzdaN7rIBQzBwx5o-yaWhwnQlb0688CtOS2hN-NvHr-SdarXORLSkPJHtA3tn1sNPCwzxlhrM-r7-kSRz329w5__ndLBN9HxFbujkzMaJ7zDxdukx1y-8qu_2OJxBKcdgrj10naniV-4SbxOL6WQIgP0WdTBALSHUvTH1pUoHJCqUy88FFQMJFGkG_UBMktHFp6pMfAkhGN_-n-6sSh1kdVEbAVaGFWPzlmB0yX7ulEAW5Za9p6uI-_ptri3U',
+          sizeWeight: '몸길이 7~10cm', population: '금강·미호강·지천 일부 모래 여울 잔존', diet: '부유 유기물·저서 무척추동물', breeding: '6~7월 모래 여울 산란',
+          short: '오직 한반도 금강 수계의 깨끗한 모래 바닥에만 서식하는 한국 고유종 멸종위기 I급 민물고기입니다.',
+          ecology: '유속이 완만하고 고운 모래가 깔린 얕은 하천에 살며 위험할 때 모래 속으로 몸을 숨깁니다.',
+          threat: '골재 채취와 하천 준설로 모래톱이 사라져 천연기념물 제454호로 지정하고 금강 지류에 치어를 방류 중입니다.',
+          source: '국립생태원 · 2026.11.26'
+        },
+        {
+          id: 'chinese_egret', kind: 'animal', kindLabel: '동물 · 조류', name: '노랑부리백로', englishName: 'Chinese Egret', sci: 'Egretta eulophotes',
+          grade: '멸종위기 I급', iucn: 'IUCN VU', regions: ['05', '07', '15'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHlQtiKdd9QU4oblbwyQr6x-LAIKNAkZdU049T6YXzTJ62j3pZKyy2MaTXsWG3OLU8i7yBNQ0Uha43yYVQeF4BhrwxgOFEVVK16mva3Dlz5_TqD8uPRR6d2n8RMewwmoaXAR2tmwkbyoXJVJ-VcNV56sfoNJ-jQ_m2NaT9Y1mlus_wZK-buP85yTBYXyjyT2fPvq-BYpFbdyhGjte3vAvv48LVA5uCFloK1pBKN7TdeJ0Za7AUzCIBWEJMu9rgOtw',
+          sizeWeight: '체장 약 68cm', population: '전 세계 번식 개체군의 절반 이상 국내 도래', diet: '망둥어·새우·갯지렁이', breeding: '5~7월 서해·남해 무인도서 번식',
+          short: '여름 번식기에 노란 부리와 머리 뒤 긴 장식깃이 도드라지는 세계적 희귀 갯벌 백로입니다.',
+          ecology: '서해안과 남해안 무인도서에서 집단 번식하며 썰물 때 갯벌에 드러난 웅덩이에서 민첩하게 먹이를 잡습니다.',
+          threat: '갯벌 매립과 번식 섬 교란이 위협이며 무인도서 출입 통제와 갯벌 보호구역 관리로 개체군을 지키고 있습니다.',
+          source: '해양생태정보포털 · 2026.11.28'
+        },
+        {
+          id: 'three_horned_monkshood', kind: 'plant', kindLabel: '식물 · 미나리아재비과', name: '세뿔투구꽃', englishName: 'Three-horned Monkshood', sci: 'Aconitum austrokoreense',
+          grade: '멸종위기 II급', iucn: 'IUCN EN', regions: ['06'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrA_Ywzcy0BkbNIZ0XaRkQyWWfQxNChBGR6NmoNwoautLUKaVQX54aaH15bsAkDeDMCVHzveEd8Eba0z19NDYwnlnuh46kl0UwMsZ-a8GZ52cRRWHDhUW704PawNEYgxo48SahsRHQqfKc70oRagrEqEdlM5yBeGB33KP605Hcic3fG7j2eD4HWM-7jntgeqmRv1rgmiyXaTIVzMaqF1W6dGn6IFqjBzHdPSfYpx8c-MNChAFGHbglDvRmvP95CTm4oHhlRSEZg-yZY',
+          sizeWeight: '높이 60~100cm · 진보라색 꽃', population: '지리산·가야산 등 남부 고산 자생', diet: '산지 계곡부 반음지 부식토', breeding: '8~9월 개화 · 다년초',
+          short: '꽃받침이 투구 모양을 이루며 세 개의 뿔이 돋아 있는 한국 고유종 고산 희귀식물입니다.',
+          ecology: '해발 700m 이상 습윤한 산지 계곡 가장자리에서 자라며 늦여름부터 초가을까지 짙은 자주색 꽃을 피웁니다.',
+          threat: '불법 채취와 등산로 훼손으로 개체수가 적어 지리산 국립공원 특별보호구역 내에서 집중 관리되고 있습니다.',
+          source: '국립수목원 · 2026.11.25'
+        },
+        {
+          id: 'korean_pitta', kind: 'animal', kindLabel: '동물 · 조류', name: '팔색조', englishName: 'Fairy Pitta', sci: 'Pitta nympha',
+          grade: '멸종위기 II급', iucn: 'IUCN VU', regions: ['06', '07', '11', '16'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZIw7DorkfLYI0fXKndB9p3YjCkFCNgHGX6gQ65SofiG6VYClR5lCGJFLETvQKNuQLUy9nUl29LleY6wSTxl9SlXPqNxbphlMMYEfM2vgqJ78rKiJdBrzL2pQqphTrtPzd9T_pk47T-V15a7BFLhMJ6vY0dhywQcGS8TN7km3U4UWWbVuHsX_p6Xgdd-bnUgM8lbNjx9xy0Ps5TKFAFdCzEEkDayng92Yu0QkujQb-VT1ArlB3KD5MtlQVscNUVw',
+          sizeWeight: '체장 약 18cm', population: '남부 활엽수림·제주·거제 여름 번식', diet: '지렁이·갑충류·달팽이', breeding: '5~7월 둥근 둥지 번식',
+          short: '초록·파랑·빨강 등 일곱 빛깔 이상 깃털이 어우러진 "숲속의 보석"이라 불리는 여름 철새입니다.',
+          ecology: '지리산과 남해안·거제·제주 일대의 어둡고 습한 상록·낙엽 활엽수림 바닥을 걸어 다니며 지렁이를 먹습니다.',
+          threat: '산림 벌채와 서식지 교란이 위협이며 천연기념물 제204호로 지정해 남부 번식림을 보전 중입니다.',
+          source: '국립생물자원관 · 2026.11.29'
+        },
+        {
+          id: 'leafless_orchid', kind: 'plant', kindLabel: '식물 · 난초과', name: '대흥란', englishName: 'Leafless Cymbidium', sci: 'Cymbidium macrorhizon',
+          grade: '멸종위기 II급', iucn: 'IUCN LC', regions: ['05', '06', '07'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkpL6Mlv8kQ6B9QyUIYDqzoKdQqmlHi1-f9WNSh3kY_JoIrA7JyEwi04e5b8ZK9IRR6eqsRjx_YE-HvGwE0T2OzaTMmrBYx_AiJQf6Ou6xEcY8tg959XUs_MXe25QCjOBwQ-43Z5gyPVJXjvROGsziXELmOA8HZlS5aHhJFr-cGg4Jo3AMIB2yJ72amiFXBdj0-1f1yF-A5veap8XXzWul0hX1EwbqY3T9kKJfYjksiJo9Cs_sFDnrb5bf951zOIBI3g',
+          sizeWeight: '높이 10~25cm · 무엽 부생란', population: '전남 해남·순천·변산반도 국지 자생', diet: '활엽수림 부엽토 · 균근 공생', breeding: '7~8월 개화 · 다년초',
+          short: '잎과 엽록소가 전혀 없이 땅속 곰팡이에 의지해 살아가다 여름에 연분홍 꽃대를 올리는 희귀 난초입니다.',
+          ecology: '전남 해남 대흥사에서 처음 발견되어 이름 붙었으며, 낙엽이 두껍게 쌓인 남부 숲속에서만 드물게 모습을 드러냅니다.',
+          threat: '숲 바닥 답압과 남획에 매우 취약해 자생지 비공개 보호와 균근 공생 생태 연구를 병행하고 있습니다.',
+          source: '국립수목원 · 2026.11.27'
+        },
+        {
+          id: 'korean_red_pine', kind: 'plant', kindLabel: '식물 · 구과식물', name: '소나무 (금강송)', englishName: 'Korean Red Pine', sci: 'Pinus densiflora',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['01', '10', '13', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrC6rz81Gw0kG5clBLmQa_auEtkMpsmnumMELsH6xC3xLnGeJ2GUC94GbaiQpOAxSfYu2UOc697C8c9j08FoRRTwf9aYG7WS-IvxBSHL36LYDi6iUPtBC7LYm5PsRDcSq77E5TbKmHXiQb44jN33dv7Wgi3VQ94_GtcOaQE3KgTubwDI1mPJyaYKKttRBRx_44N4NkWJlFWifWDVzY4790yGexJpTH9A20PlirxXiMR9jdMzd9pzXDWNF3oM2wTm2PO4tw',
+          sizeWeight: '높이 20~35m · 적갈색 수피', population: '전국 산림 약 25% 우점 자생', diet: '화강암 암반·양지 건조 토양', breeding: '4~5월 풍매화 · 상록교목',
+          short: '한반도 산림을 대표하는 상록 침엽수로, 강원·경북 태백산맥 줄기에서 곧게 자라는 금강형 소나무가 유명합니다.',
+          ecology: '척박한 화강암 능선에서도 깊게 뿌리를 내리며 다람쥐·하늘다람쥐·딱따구리 등 산림 동물의 핵심 서식 기반을 이룹니다.',
+          threat: '소나무재선충병과 대형 산불이 주요 위협이며 백두대간 금강소나무 숲을 산림유전자원보호구역으로 관리 중입니다.',
+          source: '국립생물자원관 · 2026.12.01'
+        },
+        {
+          id: 'korean_edelweiss', kind: 'plant', kindLabel: '식물 · 국화과', name: '솜다리 (설악솜다리)', englishName: 'Korean Edelweiss', sci: 'Leontopodium coreanum',
+          grade: '국내 자생종', iucn: '한국 고유종', regions: ['01', '13'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVD3n7wHpWUGjUwF_VZnbJ_abrJtM-8ewwf9K1TUBNRCK0uy_Wf7_auAA_BKdjfQ0O_zfFgjae90v-emTVCDlxZmuNslfii-gxm8kBbMmFzfqKHxbjoC3OU9ShXnq1jloyXsDptYmpI3G1XFDNT6RuXLvj5xXdcjJwk3jhdO0mJjDRntGTgo6e0MOfA2ovtyxtAAWb140cTIqhNf32FAYIpBP1dpBCFqKVpr-DeITcY9B7a7vjlUP_1DWtre_kB6vvpwY',
+          sizeWeight: '높이 10~25cm · 백색 솜털 꽃', population: '설악산·오대산 등 강원 고산 자생', diet: '해발 1,200m 이상 바위 틈', breeding: '6~8월 개화 · 다년초',
+          short: '줄기와 꽃을 덮은 하얀 솜털로 고산의 칼바람을 견디는 한반도 고유종 아고산 야생화입니다.',
+          ecology: '설악산 대청봉·한계령 등 높은 암반 능선의 햇볕이 잘 드는 바위 틈에서 군락을 이루어 자랍니다.',
+          threat: '기후 온난화로 아고산대 기온이 오르면서 생육 범위가 점차 좁아져 장기 생태 모니터링 대상에 올라 있습니다.',
+          source: '국립생물자원관 · 2026.11.29'
+        },
+        {
+          id: 'water_deer', kind: 'animal', kindLabel: '동물 · 포유류', name: '고라니', englishName: 'Korean Water Deer', sci: 'Hydropotes inermis',
+          grade: '국내 자생종', iucn: 'IUCN VU', regions: ['02', '03', '04', '05'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAzUz8bivdn0gdkGH-N-4n6wECr6wv21o_O5AXW76RQlH7ihoBrpA0pPBDPa-vdxlqSmP0iIygKsv-ZC5HoIXKRutn_h5k0CoEnbwt7ULL2yNSx-Z3KXdYYwczWuQDlanVDsAvlCk0ZpLJ3NbMFxK9KOYqKCo6gq0lsw9VcnztMsIq5iLXD03iRn-nuLNjMHMPTaz_yjAdR-1b25ZMnqFBoaTEl3xToeShJ0TEQdnD8hnMAxms6vgTTShKW1Xg',
+          sizeWeight: '몸길이 75~100cm · 11~18kg', population: '한반도 전역 약 70만+ 개체 추정', diet: '갈대·풀·어린 나뭇잎·농작물', breeding: '5~6월 2~5마리 출산',
+          short: '뿔 대신 수컷에게 긴 송곳니가 발달한 소형 사슴과 포유류로, 국내에서는 흔하지만 세계적으로는 취약종입니다.',
+          ecology: '하천변 갈대밭과 논습지 가장자리에 주로 서식하며 수영 능력이 뛰어나 DMZ와 한강하구 섬 사이를 오갑니다.',
+          threat: '전 세계 개체군의 상당수가 한반도에 서식하며, 농경지 인접 지역의 로드킬 저감 생태통로가 확대되고 있습니다.',
+          source: '국립생태원 · 2026.12.01'
+        },
+        {
+          id: 'black_spotted_frog', kind: 'animal', kindLabel: '동물 · 양서류', name: '참개구리', englishName: 'Black-spotted Pond Frog', sci: 'Pelophylax nigromaculatus',
+          grade: '국내 자생종', iucn: 'IUCN NT', regions: ['02', '03', '04', '05'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrD6KGLXT09v9TKSbdhb1Ku55nXmGqTRYssmcH12knMEcMEl6XMEUNZcYMiutYfB1AQhNiG0YNND7wcF0UF4n2p747wFQPypC5tz0o1-1ve68dkmJpKFYy_D_5cc5Mt4Km0pP4L8hMHTWhgjO1qMB-kUWWRauKbWjZ7Y6xxn-mTDfUVRXBh9CB3uvX-3tJFDjbKyLznUO_va_w4RdZ1FJbcc6ussfnjvthuyWcGa9lHT9YvayZjSlvB_vCmp2CIWCQTOtYynCw',
+          sizeWeight: '체장 6~9cm', population: '전국 논습지·저수지 광범위 분포', diet: '메뚜기·파리·거미·물방개', breeding: '4~6월 논물 산란',
+          short: '우리나라 논과 연못에서 가장 친숙하게 만날 수 있는 대표 토종 양서류이자 습지 먹이사슬의 허리 역할을 합니다.',
+          ecology: '금개구리와 달리 뒷다리가 길어 도약력이 뛰어나며, 논에 사는 해충을 잡아먹어 친환경 농업의 지표가 됩니다.',
+          threat: '도시화와 콘크리트 농수로 증가로 개체수가 서서히 줄어 세계자연보전연맹 준위협(NT) 등급으로 관리됩니다.',
+          source: '국립생물자원관 · 2026.11.28'
+        },
+        {
+          id: 'korean_magpie', kind: 'animal', kindLabel: '동물 · 조류', name: '까치', englishName: 'Oriental Magpie', sci: 'Pica serica',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['02', '03', '04', '08', '09'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDBFDJ2Yfr0guBVIUbpP1aOq108BBizcGmCO-kaEb2YiQh6YD4nsGzZPnr8khsuRWXT7R_mAPRFQeCTG8vJOlHf6jdWlW0UEo3OgaVClSx8GC1Jcs85zqQkq5bjqz6hBa36B2xd7bOMSLDsc7iSQruG79r2JOMffe92VgS2ngvlxttXOoHdxqZ6pUSRbXj85fEMGOk4hji6ESs-iOnQr59p1YIk9DNEiH708oQxhA9hs-jZ6Rn0NP5Lu6FMU-TrnQ',
+          sizeWeight: '체장 약 45cm · 흑백 깃털', population: '전국 평야·마을숲·도심 전역 서식', diet: '곤충·열매·곡식·작은 척추동물', breeding: '3~5월 나뭇가지 둥지 번식',
+          short: '빛에 따라 청록빛으로 반짝이는 꼬리와 흰 배가 특징인 우리나라 대표 텃새이자 높은 지능을 지닌 까마귀과 조류입니다.',
+          ecology: '높은 나무 위에 가시나무 가지를 엮어 지붕이 있는 공 모양의 둥지를 지으며, 둥지가 비면 황조롱이 등이 재활용합니다.',
+          threat: '환경 적응력이 매우 뛰어나 전국에 안정적으로 서식하며 도심·농촌 생태계 내 종자 산포와 해충 포식에 기여합니다.',
+          source: '국립생물자원관 · 2026.11.30'
+        },
+        {
+          id: 'mongolian_oak', kind: 'plant', kindLabel: '식물 · 참나무과', name: '신갈나무', englishName: 'Mongolian Oak', sci: 'Quercus mongolica',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['06', '10', '14'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpeoXb3rwQMIyrrjmBSwgvND0ruhjD6lDC3TeCggM0tzk4LfiDpmsFUKutb-u291Xz7QK4DrA3hfnyhkhCLX_9yJkx5zkaJmGnpfdiXJAMNGFhPBhxeY5DgoIr2KT6duxRWs6cW1KCWczYp0EpMiSqURJV9iDRpw2p8ET1Kz2soM9il2XKJkTEZ7LUdArqOEaJ1PVOItHKG-PmMsygPW7VLbvabNY2EvDyolED5YobXGH3ZhlUeAV5FlYVD3RKGso',
+          sizeWeight: '높이 15~25m · 낙엽활엽교목', population: '전국 활엽수림 최우점 자생', diet: '해발 300~1,600m 산지 능선', breeding: '4~5월 개화 · 9~10월 도토리',
+          short: '우리나라 산림에서 가장 넓은 면적을 차지하는 대표 참나무류로, 반달가슴곰과 하늘다람쥐의 핵심 먹이원입니다.',
+          ecology: '백두대간 능선과 사면을 덮어 토양 유실을 막고 가을마다 풍성한 도토리를 맺어 산림 야생동물을 부양합니다.',
+          threat: '참나무시들음병 방제와 숲 가꾸기를 통해 건강한 활엽수 천이림으로 보전되고 있습니다.',
+          source: '국립생물자원관 · 2026.11.29'
+        },
+        {
+          id: 'korean_fir', kind: 'plant', kindLabel: '식물 · 구과식물', name: '구상나무', englishName: 'Korean Fir', sci: 'Abies koreana',
+          grade: '국내 자생종', iucn: '한국 고유종', regions: ['06', '11'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy0682YZGJwK80JOvtWPTz2fBavaLTRF0t0NXgLOJ0daIsy0q6JU4QLrCTWZKRQf5xnDkFRAS9DR6BTgTe8kj_CjhY5whR9A9CQqv7fzdz6-vspZwoton4RLzXVRz9A4XaIoMiUgKnf7S25h320VOGIVo-AVlA5cImcZJCv2fHaYUWf-DhYeabkMzhXEkDY97jc_r_q_AUnh79ymmJx9_7QrFhRWoVu0XA40EFKsbzYtU-tNlzT_qa67Qy0QE',
+          sizeWeight: '높이 10~18m · 보라색 솔방울', population: '한라산·지리산·덕유산 아고산 자생', diet: '해발 1,300m 이상 아고산대', breeding: '5월 개화 · 9월 구과 성숙',
+          short: '전 세계에서 오직 한반도 남부 고산지대에만 자생하는 한국 고유종 침엽수입니다.',
+          ecology: '크리스마스트리의 원종으로 널리 알려져 있으며 한라산 백록담과 지리산 노고단 능선의 상징 수목입니다.',
+          threat: '기후 온난화로 고산대 쇠퇴 현상이 진행 중이며, IUCN 위기종(EN) 및 산림청 중점 복원 수종으로 관리됩니다.',
+          source: '국립산림과학원 · 2026.12.01'
+        },
+        {
+          id: 'common_reed', kind: 'plant', kindLabel: '식물 · 벼과', name: '갈대', englishName: 'Common Reed', sci: 'Phragmites australis',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['04', '05', '07', '08', '09', '15'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCWz_PIHkBmb1bCK15gnyg7HmHdzuX8g-6fI4enfdMO_HhmIKV8fLF8kWxbzQJglvwn-0oI_ner6SL834_2dJ0owa0oOCLwvLX_RUfv5nhMkV27jRlME5hg9O9YaGh0ua5zEWz7ulDCgFcASYmC_p-iX9CM9XGB4fUDG8xEJRfVR3bV2zmgEuJhuBkj38a_FXP1N_HI7R60iy4YHY9BCYO9V1fRR_Ms7TRSHTXObk5-CD7GhwitgaeqKArGGbxP',
+          sizeWeight: '높이 1~3m · 대형 벼과 수초', population: '전국 하구·갯벌·습지 대규모 군락', diet: '담수·기수역 습지 토양', breeding: '8~9월 출수 · 지하경 번식',
+          short: '순천만·우포늪·낙동강 하구의 넓은 군락을 이루어 수질을 정화하고 철새와 붉은발말똥게의 은신처를 제공합니다.',
+          ecology: '강한 뿌리줄기로 연안 침식을 막고 미생물과 함께 하천·기수역의 질소·인을 흡수하는 자연 정화조 역할을 합니다.',
+          threat: '습지 매립과 육화 현상에 대응해 순천만·을숙도 등 주요 습지에서 주기적 갈대 관리가 이뤄집니다.',
+          source: '국립생태원 · 2026.11.27'
+        },
+        {
+          id: 'camellia', kind: 'plant', kindLabel: '식물 · 차나무과', name: '동백나무', englishName: 'Japanese Camellia', sci: 'Camellia japonica',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['07', '11', '12', '15', '16'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMS2KjSL3rhe2umTKLmlJTob5H9ulq6jA3vSVCyJtG-8jpdsm60rRqI-tlsbvATJWaLYv3XV1jEwA26qYDA2UKJj20t8aLi28jgK17CMnIHf-veXmxVgPrpkE_tmPFRoiR_jVN0J5H6ZSkav9uE3owZybbpGlTZ0uo7le_fwUB1Rk3X4BgO-QdIPfdc1gP765sKMCY_mvC81qKYWeMrotkGpyy1LbgI6q4JTe77FkXD8as7NH0F5EqMBg',
+          sizeWeight: '높이 6~15m · 상록활엽소교목', population: '남해안·제주·울릉·서해 도서 자생', diet: '난대 해안 사면·습윤 숲', breeding: '11~3월 동계 개화 · 조매화',
+          short: '한겨울에서 이른 봄 사이 붉은 꽃을 피워 동박새를 불러 모으는 남해안과 도서 지역의 대표 난대 상록수입니다.',
+          ecology: '벌레가 적은 겨울철에 피어나 직박구리·동박새 등 새들의 부리를 통해 꽃가루받이를 하는 독특한 생태를 지닙니다.',
+          threat: '해안 개발에 대비해 거제 지심도·여수 오동도·서천 마량리 등 천연기념물 동백숲으로 보호되고 있습니다.',
+          source: '국립수목원 · 2026.11.28'
+        },
+        {
+          id: 'ulleung_thyme', kind: 'plant', kindLabel: '식물 · 꿀풀과', name: '섬백리향', englishName: 'Ulleungdo Thyme', sci: 'Thymus quinquecostatus',
+          grade: '국내 자생종', iucn: '한국 고유종', regions: ['12'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBykPERXjBH_BfGVWKCL0kNSUsGDGZEOk73dE500BNCytczbgtaoqx1QE_u7aoPXUEjQ8iAfHjx5yrvJJo5KL9g3lnTLVMZXmKF5f0kPa5Ce-M95cYIjc850MiswjEYoxzE60U49T4cOEpAV-SSiCZgcX4pOumpq4Ojyn-EWr-kBSKIcSfcx9meGfALsow3ATorHNZ3Q3y-cr6SXEII0myg0b7krxRqPDNbaGI5HC9CdiR3INSjMA-0BvbZnnMRrjg',
+          sizeWeight: '높이 5~15cm · 포복성 소관목', population: '울릉도 해안 절벽·나리분지 자생', diet: '현무암 해안 암반·양지', breeding: '6~7월 홍자색 꽃 개화',
+          short: '향이 백 리까지 퍼진다는 뜻에서 이름 붙은 울릉도 대표 특산·자생 야생화입니다.',
+          ecology: '바닷바람이 거센 울릉도 해안 절벽 바위 틈에 낮게 기어가며 자라 6월이면 진분홍빛 꽃 카펫을 펼칩니다.',
+          threat: '무분별한 채취와 외래종 유입에 대비해 천연기념물 제52호 울릉 나리동 자생지를 중심으로 보호하고 있습니다.',
+          source: '국립생물자원관 · 2026.11.26'
+        },
+        {
+          id: 'black_tailed_gull', kind: 'animal', kindLabel: '동물 · 조류', name: '괭이갈매기', englishName: 'Black-tailed Gull', sci: 'Larus crassirostris',
+          grade: '국내 자생종', iucn: 'IUCN LC', regions: ['12', '15', '16'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrA6XovCshUX-eAh2daAjVKuCSaKOaQyajOo2vkG0PdxvenXJPrEI9mRoi4RLNovzGJEwZBMiy5HaSOUaWILH81tMwNnCEKeKt92_00bxKfAF9EzomoJ0gArED_vQxz_qRYCDrVoyNMNWa64tDYLUAKOpow-ZsN9QBckGMVTcB-adfpz6YzvjC8K6C_sDAPGkIvIe3MZ3scx4Al49ApOo7j5RWGMC0OIJJXiavK6616aBREQ6NUXl_b7nCtfzxg_tW-NnwGx',
+          sizeWeight: '체장 약 46cm · 검은 꼬리띠', population: '독도·홍도·난도 등 도서 10만+개체', diet: '멸치·까나리·갑각류', breeding: '4~6월 무인도서 집단 번식',
+          short: '고양이 울음소리를 닮은 소리를 내며 독도와 한반도 전 연안 무인도서에서 집단 번식하는 대표 토종 바닷새입니다.',
+          ecology: '독도 동도·서도의 절벽과 풀밭에 둥지를 틀며 어류의 회유와 해양 생태계 건강성을 보여주는 지표종입니다.',
+          threat: '해양 쓰레기와 번식지 교란 관리 아래 독도 천연보호구역과 통영 홍도 등에서 안정적으로 번식하고 있습니다.',
+          source: '해양생태정보포털 · 2026.11.30'
+        }
+      ];
+
+      const mapPins = document.querySelectorAll('.map-pin');
+      const legendBtns = document.querySelectorAll('.legend-btn');
+      const macroBtns = document.querySelectorAll('.macro-filter-btn');
+      const kindBtns = document.querySelectorAll('.kind-filter-btn');
+      const searchInput = document.getElementById('species-search-input');
+      const searchResultsBar = document.getElementById('search-results-bar');
+      const searchResultsChips = document.getElementById('search-results-chips');
+
+      const regionCodeBadge = document.getElementById('region-code-badge');
+      const regionProvince = document.getElementById('region-province');
+      const regionProvStat = document.getElementById('region-prov-stat');
+      const regionTitle = document.getElementById('region-title');
+      const regionSummary = document.getElementById('region-summary');
+      const regionNativeStats = document.getElementById('region-native-stats');
+      const subzoneButtons = document.getElementById('subzone-buttons');
+      const subzoneMeta = document.getElementById('subzone-meta');
+      const regionSpeciesCount = document.getElementById('region-species-count');
+      const regionSpeciesTabs = document.getElementById('region-species-tabs');
+
+      const detailImg = document.getElementById('detail-img');
+      const detailKindBadge = document.getElementById('detail-kind-badge');
+      const detailBadge = document.getElementById('detail-badge');
+      const detailIucn = document.getElementById('detail-iucn');
+      const detailTitle = document.getElementById('detail-title');
+      const detailSci = document.getElementById('detail-sci');
+      const detailShort = document.getElementById('detail-short');
+      const detailSize = document.getElementById('detail-size');
+      const detailPop = document.getElementById('detail-pop');
+      const detailDiet = document.getElementById('detail-diet');
+      const detailBreeding = document.getElementById('detail-breeding');
+      const detailEcology = document.getElementById('detail-ecology');
+      const detailThreat = document.getElementById('detail-threat');
+      const detailRegions = document.getElementById('detail-regions');
+      const detailSource = document.getElementById('detail-source');
+
+      let activeRegionCode = '01';
+      let activeKindFilter = 'all';
+
+      function showSpeciesDetail(sp) {
+        if (!sp) return;
+        detailImg.src = sp.img;
+        detailImg.alt = sp.name;
+        detailKindBadge.textContent = sp.kindLabel;
+        detailKindBadge.className = 'px-2.5 py-0.5 rounded-sm font-label text-label-sm ' +
+          (sp.kind === 'plant' ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary');
+        detailBadge.textContent = sp.grade;
+        detailBadge.className = 'px-2.5 py-0.5 rounded-sm font-label text-label-sm ' +
+          (sp.grade === '국내 자생종'
+            ? 'bg-light-primary-container text-light-on-primary-container'
+            : 'bg-light-error-container text-light-on-error-container');
+        detailIucn.textContent = sp.iucn;
+        detailTitle.textContent = sp.name;
+        detailSci.textContent = sp.sci + ' · ' + sp.englishName;
+        detailShort.textContent = sp.short;
+        detailSize.textContent = sp.sizeWeight;
+        detailPop.textContent = sp.population;
+        detailDiet.textContent = sp.diet;
+        detailBreeding.textContent = sp.breeding;
+        detailEcology.textContent = sp.ecology;
+        detailThreat.textContent = sp.threat;
+        detailRegions.textContent = '서식 거점: ' + sp.regions.join(', ');
+        detailSource.textContent = '출처: ' + sp.source;
+
+        regionSpeciesTabs.querySelectorAll('[data-species-id]').forEach(function (btn) {
+          const isAct = btn.getAttribute('data-species-id') === sp.id;
+          btn.className = 'flex items-center gap-2.5 p-2 rounded-sm border text-left transition-colors duration-state-change ' +
+            (isAct
+              ? 'border-light-primary bg-light-surface-container ring-1 ring-light-primary shadow-sm'
+              : 'border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container');
+        });
+      }
+
+      function renderSpeciesList(speciesIds, metaLabel) {
+        subzoneMeta.textContent = metaLabel;
+        regionSpeciesTabs.innerHTML = '';
+
+        let matched = speciesIds
+          .map(function (sid) { return speciesList.find(function (item) { return item.id === sid; }); })
+          .filter(function (sp) { return sp && (activeKindFilter === 'all' || sp.kind === activeKindFilter); });
+
+        if (matched.length === 0) {
+          matched = speciesIds
+            .map(function (sid) { return speciesList.find(function (item) { return item.id === sid; }); })
+            .filter(Boolean);
+        }
+
+        if (regionSpeciesCount) {
+          regionSpeciesCount.textContent = '총 ' + matched.length + '종 서식';
+        }
+
+        matched.forEach(function (sp, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-species-id', sp.id);
+          btn.innerHTML =
+            '<img src="' + sp.img + '" alt="' + sp.name + '" class="w-10 h-10 rounded-sm object-cover shrink-0 border border-light-outline-variant" />' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="font-headline font-bold text-body-md text-light-on-surface truncate">' + sp.name + '</div>' +
+              '<div class="font-label text-[11px] text-light-on-surface-variant truncate">' +
+                (sp.kind === 'plant' ? '식물' : '동물') + ' · ' + sp.grade.replace('멸종위기 ', '') +
+              '</div>' +
+            '</div>';
+          btn.addEventListener('click', function () { showSpeciesDetail(sp); });
+          regionSpeciesTabs.appendChild(btn);
+          if (idx === 0) showSpeciesDetail(sp);
+        });
+      }
+
+      function selectRegion(code) {
+        const info = regions[code];
+        if (!info) return;
+        activeRegionCode = code;
+
+        mapPins.forEach(function (pin) {
+          const active = pin.getAttribute('data-region') === code;
+          pin.classList.toggle('bg-light-error', active);
+          pin.classList.toggle('text-light-on-error', active);
+          pin.classList.toggle('border-light-surface-container-lowest', active);
+          pin.classList.toggle('shadow-md', active);
+          pin.classList.toggle('scale-125', active);
+          pin.classList.toggle('z-10', active);
+          pin.classList.toggle('bg-light-surface-container-lowest/95', !active);
+          pin.classList.toggle('text-light-error', !active);
+          pin.classList.toggle('border-light-error', !active);
+          pin.classList.toggle('shadow-sm', !active);
+        });
+
+        legendBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-region') === code;
+          btn.classList.toggle('bg-light-primary', active);
+          btn.classList.toggle('text-light-on-primary', active);
+          btn.classList.toggle('bg-light-surface-container-low', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+        });
+
+        regionCodeBadge.textContent = '지역 ' + code;
+        regionProvince.textContent = info.province;
+        regionProvStat.textContent = info.provStat;
+        regionTitle.textContent = info.title;
+        regionSummary.textContent = info.summary;
+        if (regionNativeStats) {
+          regionNativeStats.innerHTML = info.nativeBreakdown
+            ? '<span>' + info.nativeBreakdown + '</span><span class="text-light-primary font-bold">자생·멸종위기 통합</span>'
+            : '<span>국가 자생생물 61,230종 기준 권역 생태 거점</span><span class="text-light-primary font-bold">동물 34,245 · 식물 8,306</span>';
+        }
+
+        const allIds = [];
+        info.subzones.forEach(function (sz) {
+          sz.speciesIds.forEach(function (sid) {
+            if (allIds.indexOf(sid) === -1) allIds.push(sid);
+          });
+        });
+
+        subzoneButtons.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'subzone-btn px-2.5 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change bg-light-primary text-light-on-primary';
+        allBtn.textContent = '전체 (' + allIds.length + '종)';
+        allBtn.addEventListener('click', function () {
+          subzoneButtons.querySelectorAll('.subzone-btn').forEach(function (b) {
+            const act = b === allBtn;
+            b.className = 'subzone-btn px-2.5 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change ' +
+              (act ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container');
+          });
+          renderSpeciesList(allIds, info.subzones.length + '개 세부 구역 통합 · 전체 서식 동·식물');
+        });
+        subzoneButtons.appendChild(allBtn);
+
+        info.subzones.forEach(function (sz) {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'subzone-btn px-2.5 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container';
+          sb.textContent = sz.code + ' ' + sz.name;
+          sb.addEventListener('click', function () {
+            subzoneButtons.querySelectorAll('.subzone-btn').forEach(function (b) {
+              const act = b === sb;
+              b.className = 'subzone-btn px-2.5 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change ' +
+                (act ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container');
+            });
+            renderSpeciesList(sz.speciesIds, sz.code + ' ' + sz.name + ' · ' + sz.meta);
+          });
+          subzoneButtons.appendChild(sb);
+        });
+
+        renderSpeciesList(allIds, info.subzones.length + '개 세부 구역 통합 · 전체 서식 동·식물');
+      }
+
+      macroBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const macro = btn.getAttribute('data-macro');
+          macroBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+
+          let firstVisibleCode = null;
+          mapPins.forEach(function (pin) {
+            const match = macro === 'all' || pin.getAttribute('data-macro') === macro;
+            pin.classList.toggle('opacity-25', !match);
+            if (match && !firstVisibleCode) firstVisibleCode = pin.getAttribute('data-region');
+          });
+          legendBtns.forEach(function (lb) {
+            const match = macro === 'all' || lb.getAttribute('data-macro') === macro;
+            lb.classList.toggle('hidden', !match);
+          });
+          if (firstVisibleCode) selectRegion(firstVisibleCode);
+        });
+      });
+
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKindFilter = btn.getAttribute('data-kind');
+          kindBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-secondary', active);
+            b.classList.toggle('text-light-on-secondary', active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          selectRegion(activeRegionCode);
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) {
+          searchResultsBar.classList.add('hidden');
+          searchResultsChips.innerHTML = '';
+          return;
+        }
+        const matches = speciesList.filter(function (sp) {
+          return sp.name.toLowerCase().includes(q) || sp.sci.toLowerCase().includes(q) || sp.regions.join(',').includes(q);
+        });
+        searchResultsBar.classList.remove('hidden');
+        searchResultsChips.innerHTML = '';
+        if (matches.length === 0) {
+          searchResultsChips.innerHTML = '<span class="font-body text-body-md text-light-on-surface-variant">일치하는 동·식물이 없습니다.</span>';
+          return;
+        }
+        matches.forEach(function (sp) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'px-3 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-sm text-light-on-surface';
+          chip.textContent = sp.name + ' (' + (sp.kind === 'plant' ? '식물' : '동물') + ' · 거점 ' + sp.regions[0] + ')';
+          chip.addEventListener('click', function () {
+            selectRegion(sp.regions[0]);
+            showSpeciesDetail(sp);
+          });
+          searchResultsChips.appendChild(chip);
+        });
+      });
+
+      mapPins.forEach(function (pin) {
+        pin.addEventListener('click', function () { selectRegion(pin.getAttribute('data-region')); });
+      });
+      legendBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { selectRegion(btn.getAttribute('data-region')); });
+      });
+
+      selectRegion('01');
+    })();
+  </script>
+
+
+</body></html>

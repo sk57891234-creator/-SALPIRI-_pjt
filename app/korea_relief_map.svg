@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <defs>
+    <linearGradient id="frame" x2="1" y2="1">
+      <stop stop-color="#e4edf3"/>
+      <stop offset=".22" stop-color="#a9c5d8"/>
+      <stop offset=".47" stop-color="#f1e5df"/>
+      <stop offset=".72" stop-color="#b9c9d6"/>
+      <stop offset="1" stop-color="#d6e5ed"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fbfcfd"/>
+      <stop offset="1" stop-color="#eef3f6"/>
+    </linearGradient>
+    <linearGradient id="land" x2="1" y2="1">
+      <stop stop-color="#e3eeeb"/>
+      <stop offset=".34" stop-color="#c5d9e8"/>
+      <stop offset=".63" stop-color="#eadfe9"/>
+      <stop offset="1" stop-color="#f4e5d5"/>
+    </linearGradient>
+    <linearGradient id="relief" x2="1" y2="1">
+      <stop stop-color="#dce8e7"/>
+      <stop offset=".45" stop-color="#b2cbdc"/>
+      <stop offset="1" stop-color="#9bb6cb"/>
+    </linearGradient>
+    <pattern id="paper-grain" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M1 7h8M14 20h11M4 27h5" stroke="#887b65" stroke-opacity=".09" stroke-width="1"/>
+      <circle cx="19" cy="5" r="1" fill="#9a8d75" fill-opacity=".12"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-20%" width="170%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dx="12" dy="20" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="land-shadow" x="-30%" y="-20%" width="170%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="12" dy="15" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".48"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="peninsula">
+      <path d="M463 112 506 127 541 151 585 169 611 202 601 235 627 261 611 291 640 319 617 350 636 384 614 415 628 447 603 476 611 510 580 541 572 573 546 602 531 636 500 658 481 693 448 713 426 747 394 757 365 738 346 709 315 691 302 661 276 639 281 607 257 580 273 552 254 524 274 495 258 467 281 437 270 407 294 379 287 350 313 322 304 294 329 270 323 239 353 219 361 190 391 173 401 145 431 130Z"/>
+    </clipPath>
+  </defs>
+  <rect width="900" height="1120" fill="#edf2f5"/>
+  <rect x="28" y="24" width="844" height="1072" rx="8" fill="#829caf" opacity=".18" filter="url(#shadow)"/>
+  <rect x="24" y="20" width="844" height="1072" rx="8" fill="url(#frame)"/>
+  <path d="M45 42h802v1028H45z" fill="#d6e3eb" opacity=".72"/>
+  <path d="M68 64h756v984H68z" fill="#fbfcfd"/>
+  <path d="M82 78h728v956H82z" fill="url(#paper)"/>
+  <path d="M82 78h728v956H82z" fill="url(#paper-grain)"/>
+  <path d="M93 89h706v934H93z" fill="none" stroke="#c5d3dd" stroke-width="2"/>
+  <g fill="#718391" font-family="Georgia,serif">
+    <text x="130" y="145" font-size="21" letter-spacing="3">KOREA</text>
+    <text x="131" y="167" font-size="8" letter-spacing="2">THE KOREAN PENINSULA · RELIEF</text>
+    <text x="125" y="853" font-size="12">West Sea</text>
+    <text x="680" y="790" font-size="12">East Sea</text>
+    <text x="439" y="928" font-size="12">South Sea</text>
+    <text x="698" y="493" font-size="10">Ulleungdo</text>
+    <text x="712" y="524" font-size="9">Dokdo</text>
+    <text x="308" y="921" font-size="10">Jeju Island</text>
+  </g>
+  <g stroke="#8ba1b1" stroke-width="2" opacity=".7">
+    <path d="M130 186h92"/>
+    <path d="M130 181v10m23-8v6m23-8v10m23-8v6m23-8v10"/>
+  </g>
+  <path d="M463 112 506 127 541 151 585 169 611 202 601 235 627 261 611 291 640 319 617 350 636 384 614 415 628 447 603 476 611 510 580 541 572 573 546 602 531 636 500 658 481 693 448 713 426 747 394 757 365 738 346 709 315 691 302 661 276 639 281 607 257 580 273 552 254 524 274 495 258 467 281 437 270 407 294 379 287 350 313 322 304 294 329 270 323 239 353 219 361 190 391 173 401 145 431 130Z"
+        fill="url(#land)" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" filter="url(#land-shadow)"/>
+  <g clip-path="url(#peninsula)">
+    <rect x="240" y="100" width="430" height="680" fill="url(#land)"/>
+    <path d="M520 110 492 170 521 210 480 258 510 300 474 348 493 397 451 450 472 504 429 554 446 606 404 662 420 738"
+          fill="none" stroke="url(#relief)" stroke-width="42" stroke-linecap="round" opacity=".9"/>
+    <path d="M485 125 461 183 490 221 455 270 474 312 439 358 458 401 418 449 442 493 400 539 418 588 379 630 395 690"
+          fill="none" stroke="#F7F9FA" stroke-width="18" stroke-linecap="round" opacity=".82"/>
+    <path d="M566 173 537 218 563 258 532 302 552 345 516 387 536 430 500 473 521 514 485 557 499 594 468 635 465 700"
+          fill="none" stroke="#91B7C9" stroke-width="17" stroke-linecap="round" opacity=".4"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".6">
+      <path d="M298 315q68-78 133-35t139-56"/>
+      <path d="M280 355q77-72 141-30t147-58"/>
+      <path d="M272 401q78-67 146-24t154-55"/>
+      <path d="M267 449q85-70 156-21t154-51"/>
+      <path d="M263 498q91-69 167-19t153-48"/>
+      <path d="M269 547q94-64 171-15t145-43"/>
+      <path d="M284 594q88-55 163-11t128-39"/>
+      <path d="M308 641q75-43 145-7t106-28"/>
+    </g>
+    <g fill="#809cae" opacity=".12">
+      <path d="m443 186 21-33 20 33-20 27z"/>
+      <path d="m490 260 25-41 24 41-24 29z"/>
+      <path d="m422 345 22-36 23 36-23 27z"/>
+      <path d="m477 410 25-42 24 42-24 30z"/>
+      <path d="m386 500 27-44 25 44-25 31z"/>
+      <path d="m437 560 24-40 24 40-24 30z"/>
+      <path d="m365 615 24-39 24 39-24 28z"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".8">
+      <circle cx="350" cy="280" r="6"/><circle cx="388" cy="255" r="5"/>
+      <circle cx="330" cy="420" r="6"/><circle cx="372" cy="465" r="5"/>
+      <circle cx="345" cy="540" r="5"/><circle cx="396" cy="620" r="6"/>
+      <circle cx="530" cy="333" r="5"/><circle cx="548" cy="480" r="6"/>
+    </g>
+  </g>
+  <path d="M304 861q45-30 89 0l-14 40q-35 22-71-2z" fill="#D9E7EC" stroke="#FFFFFF" stroke-width="6" filter="url(#land-shadow)"/>
+  <g fill="#D5E4E9" stroke="#FFFFFF" stroke-width="4">
+    <ellipse cx="704" cy="482" rx="17" ry="25" transform="rotate(18 704 482)"/>
+    <circle cx="731" cy="518" r="5"/>
+    <circle cx="743" cy="521" r="3"/>
+  </g>
+  <rect x="35" y="31" width="822" height="1050" rx="6" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".82"/>
+  <rect x="51" y="47" width="790" height="1018" rx="3" fill="none" stroke="#9CB2C1" stroke-width="3" opacity=".55"/>
+</svg>
